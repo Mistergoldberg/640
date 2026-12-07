@@ -2,6 +2,10 @@
 
 Public, read-only photo archive and player built with React, TypeScript and Vite.
 
+The [December landing page](docs/landing-page-12-26.md) adds the supplied desktop
+and mobile hero with a link into the server-protected archive. Its Nginx routing
+template requires deployment integration; a Git push does not activate it.
+
 The [approved fresh archive release](docs/fresh-archive-release-2026-11-21.md)
 contains 24 years, 135 albums and 65,781 photos, verified legacy-link aliases,
 and desktop Escape-to-album behavior. The [2026 order and seamless browsing amendment](docs/2026-order-seamless-qa.md)

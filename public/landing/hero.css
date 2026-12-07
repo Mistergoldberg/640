@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light;
+  background: #ff0099;
+}
+
+body {
+  margin: 0;
+}
+
+.hero {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #ff0099;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: -8px;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* Keep the photographer and camera together on portrait screens. */
+@media (max-aspect-ratio: 4/5) {
+  .hero img {
+    width: 200%;
+    max-width: none;
+    transform: translateX(-45%);
+  }
+}

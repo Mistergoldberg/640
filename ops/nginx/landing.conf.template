@@ -1,0 +1,34 @@
+# Merge into the existing pixilation.org HTTPS server block at deployment.
+# Replace the placeholder with the EXISTING password-file path; do not create
+# credentials or change its contents. Keep existing archive/data auth rules.
+# Replace any existing exact-root location rather than defining it twice.
+
+location = / {
+    error_page 418 = @pixilation_archive;
+
+    # Preserve existing year/photo/debug URLs. The hero uses ?enter=1.
+    if ($args != "") {
+        return 418;
+    }
+
+    auth_basic off;
+    try_files /landing/index.html =404;
+}
+
+location @pixilation_archive {
+    # Explicit protection also covers installations whose auth is set on
+    # location / rather than inherited from the server block.
+    auth_basic "Pixilation";
+    auth_basic_user_file __EXISTING_PIXILATION_PASSWORD_FILE__;
+    try_files /index.html =404;
+}
+
+location = /landing/hero.css {
+    auth_basic off;
+    try_files $uri =404;
+}
+
+location = /landing/hero.gif {
+    auth_basic off;
+    try_files $uri =404;
+}
