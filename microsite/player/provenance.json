@@ -1,0 +1,37 @@
+{
+  "sourceRepository": "Mistergoldberg/640",
+  "deployedCommit": "ec04b3e9566d94636aa638a68d5f073da01fc639",
+  "deployedJS": "dce1191ffcf54b33d590d27baad0d7209277d4a5dc49f74cf2c1487551ccbc5e",
+  "deployedCSS": "0aba3f233a0afae438b59d7015dd2458e9e7c7abd56e9c610d2e545ec2c84b60",
+  "sourceHashes": {
+    "src/player/PhotoPlayer.tsx": "e79b8b92cc74d880ad4f06148015a5e9b6208ed7692ea076ff83509d979c9dac",
+    "src/lib/assets.ts": "142d6d0471f3bddbc051bbedc791e1085553c2287122103fda70400ce2b08bfb",
+    "src/types.ts": "8a881c2ad6b38eb7fe3fb1feffc20a2aba90b901428c3ea156446ed02ff3224e",
+    "src/player/fullscreen.ts": "14cce2fc6a9195d980e89fe0fc042cbe6af622aae5b07b8f4d6497847aecc154",
+    "src/player/imageGeometry.ts": "7ac4dad517fcda317e0497b80b5e67ae84a2fb8c0f679889b96fee1dbcf67090",
+    "src/player/PlayerRotationControls.tsx": "173e878e9dd810ebe2e361c11ef1fad1b935bdb8593294105df2a1c4c4436c2a",
+    "src/player/PlayerImageArrowIcon.tsx": "152f5c53c70b4dd09be979693fe74e5c39e69028f0e1615359f6329bfc0782ee",
+    "src/player/playerRotation.ts": "a348604803a2d2193558cb5ed56fe982d5c75a7d24cea260fbd3091a53f713a7",
+    "src/player/PlayerControls.tsx": "ceb33ab6b22329e0ba98f4cc343a1ddea2276fa1d33db53132ac416bd1a9b60b",
+    "src/player/playerFrameNavigation.ts": "e0449913317e5fcf1d9d610b9dba105afae5bfdef7f1c98e4b41760d7ee1c7a6",
+    "src/player/playerControlState.ts": "2cd207cb8d5dd1a34f9b741f3ec5abc54de24b6a39a9a6e762422562e8470e69",
+    "src/player/playerReducer.ts": "8c89d93dc4b3a494b98ec80f8b448d65727a8e0813a6608d2af24a9a9141ab51",
+    "src/player/homepageAutoplay.ts": "d0103c94371850c049eb353b9cd03c9b59593cffbeaf054294d7e471f2d12832",
+    "src/lib/publicFlag.ts": "a2d81172b7d345bb172eb565ba027b76ebb1d915cd269bf99424a434ce3906c4",
+    "src/player/playerTouchNavigation.ts": "801106578dcff477bfb4b83f53ca304e9a0be6fbdf144496f03f93b63edb02ac",
+    "src/player/usePlaybackClock.ts": "5a5e32a8bab8045c63da4764a2e3235b2f166dcac76906950261f60965e281b3",
+    "src/player/PlayerOnboardingTour.tsx": "1f9c7d78d2d21bf25a3316f60f7a8a5096d57b3fbcd56e6338c32ed6cebd9b4a",
+    "src/player/playerOnboarding.ts": "1a183a60b23f5b7526698e6b443ccbc311360aa433a3f81931640d90e06fd81d",
+    "src/player/soundCloudApi.ts": "40ea5c639101220c03ef33e8f12122bf366677a5b6ac45e611c06ba5ba8363d4"
+  },
+  "adaptations": [
+    "Production host and selected TSA media URL support",
+    "Parent-gallery share links",
+    "Rotation controls/state and SoundCloud integration removed at owner request",
+    "Playback stops on final frame; explicit Replay restarts from first frame",
+    "Original help screens and timings restored; only music step omitted with owner confirmation",
+    "Raleway served locally with included OFL license; source: Google Fonts Raleway",
+    "First ready frame starts playback immediately, bypassing initial-delay state"
+  ],
+  "prototypeCommit": "6e96b72"
+}

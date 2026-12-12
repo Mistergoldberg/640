@@ -15,3 +15,10 @@ dev-01/
 rclone.conf
 .DS_Store
 Thumbs.db
+
+# Promotion runtime data and local release evidence
+ops/promotion/.local/
+microsite/player/player.js
+microsite/player/player.js.LEGAL.txt
+__pycache__/
+*.pyc
