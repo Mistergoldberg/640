@@ -1,6 +1,6 @@
-# PIXOR-02 — local opening experiment
+# PIXOR-02 — opening sequence
 
-Authority: `/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md`. Baseline: production `6d2cf35` / accepted microsite payload `cb2b01f`. This branch is local QA only; production, Nginx, Cloudflare, authentication and media configuration are unchanged.
+Authority: `/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md`. Baseline: production `6d2cf35` / accepted microsite payload `cb2b01f`. Owner authorized production promotion after accepting the local sequence. The release enables the public hostname and adds only three exact public opening-file routes; Cloudflare, authentication and media configuration remain unchanged.
 
 The existing manifest album `640x480-2011-09-12` is **Backstage, A Life In A Day**, September 2011, 363 frames. Its original ordered references and 640 × 480 proportions are retained. The adapter uses the existing `playerReducer` and `usePlaybackClock`: default 100 ms/frame, 10 fps, nominal duration 36.3 seconds. No separate playback engine or media assets were created.
 
@@ -29,4 +29,4 @@ Skip/navigation, reduced motion, direct album/photo links, failed images, stalle
 
 Phase 0 reclaimed **3,409,916 bytes**: the recovered staging payload, three obsolete test artifacts, merged release branch and 13 nonexistent-worktree registrations. Their indexes matched preserved commits; one otherwise unreferenced commit was retained under `archive/pre-pixor-02-b26dda5f6eb7`. Two existing unrelated worktrees, all other branches/history, credentials, media, permanent QA and verified NAS/B2 recovery checkpoints remain intact. No PIXOR temporary containers/volumes were present. The previous PIXAPP prototype and temporary config were already retired.
 
-The pre-existing owner `AGENTS.md` framework-adoption edit is preserved and excluded from experiment commits. The owner-accepted independent media-recovery gap remains separate infrastructure debt. At this experiment's QA handoff, remove temporary screenshots/scripts, retain only the candidate, reusable QA output and compact verification/recovery receipts, and leave the requested preview available for owner review. Do not remove the new candidate as disposable work.
+The pre-existing owner `AGENTS.md` framework-adoption edit is preserved and excluded from experiment commits. The owner-accepted independent media-recovery gap remains separate infrastructure debt. At this experiment's QA handoff, remove temporary screenshots/scripts, retain only the candidate, reusable QA output and compact verification/recovery receipts, and leave the requested preview available for owner review. After production closeout, stop the PIXOR preview, preserve its permanent workspace and remove only verified project-created staging.

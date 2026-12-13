@@ -2,7 +2,7 @@ import {chromium} from '@playwright/test';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const root=new URL('../../',import.meta.url);const sequence=JSON.parse(await fs.readFile(new URL('dist/opening/sequence.json',root),'utf8'));
-const media=new Set(sequence.frames.map(f=>f.src));const base='http://127.0.0.1:18084';
+const media=new Set(sequence.frames.map(f=>f.src));const base=process.env.PIXOR_CHECK_URL||'http://127.0.0.1:18084';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const observe=()=>{
  window.__openingCheck={frames:[],stop:null,disposed:null,reason:null,splashStart:null,splashEnd:null,splashDuration:null};
@@ -35,5 +35,5 @@ async function complete(name,width,height,mbps,latency){
 }
 try{
  const results=await Promise.all([complete('desktop',1440,900,10,40),complete('mobile',390,844,4,150)]);
- await fs.writeFile(new URL('ops/promotion/.local/pixor02-playback.json',root),JSON.stringify(results,null,2));
+ await fs.writeFile(new URL('ops/promotion/.local/'+(process.env.PIXOR_CHECK_URL?'pixor02-production-playback.json':'pixor02-playback.json'),root),JSON.stringify(results,null,2));
 }finally{await browser.close();}

@@ -1,8 +1,8 @@
-// Local-only experiment. Direct links, history restoration and reduced motion bypass it.
+// Homepage opening. Direct links, history restoration and reduced motion bypass it.
 window.pixilationHomeReady=new Promise(resolve=>{
- const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname);
+ const allowedHost=['pixilation.org','www.pixilation.org','127.0.0.1','localhost','[::1]'].includes(location.hostname);
  const navigation=performance.getEntriesByType('navigation')[0];
- const enabled=local&&!location.search&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&navigation?.type!=='back_forward';
+ const enabled=allowedHost&&!location.search&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&navigation?.type!=='back_forward';
  let prepared=false,finished=false;
  const prepare=()=>{if(prepared)return;prepared=true;document.documentElement.classList.add('opening-prepared');resolve();};
  const finish=reason=>{

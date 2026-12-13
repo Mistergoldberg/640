@@ -1,4 +1,4 @@
-// Local-only adapter: reuse the accepted manifest, media references and dependencies.
+// Opening adapter: reuse the accepted manifest, media references and dependencies.
 import {build} from 'esbuild';
 import fs from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -11,4 +11,4 @@ await fs.writeFile(root+'dist/opening/sequence.json',JSON.stringify(sequence));
 await build({entryPoints:[root+'microsite/opening/entry.tsx'],outfile:root+'dist/opening/index.js',bundle:true,minify:true,format:'esm',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},legalComments:'inline'});
 await fs.copyFile(root+'microsite/opening/bootstrap.js',root+'dist/opening/bootstrap.js');
 await fs.copyFile(root+'microsite/index.html',root+'dist/index.html');
-console.log('Local opening: 363 frames, original order, shared 100 ms playback clock.');
+console.log('Opening: 363 frames, original order, shared 100 ms playback clock.');

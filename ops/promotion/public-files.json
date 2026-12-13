@@ -8,5 +8,8 @@
   "player/fonts/OFL.txt",
   "collection/collection.json",
   "collection/pretec.JPG",
-  "collection/pixilation-splash.mp4"
+  "collection/pixilation-splash.mp4",
+  "opening/bootstrap.js",
+  "opening/index.js",
+  "opening/sequence.json"
 ]
