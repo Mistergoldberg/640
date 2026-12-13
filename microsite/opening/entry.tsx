@@ -65,7 +65,7 @@ function Opening({sequence}:{sequence:Sequence}) {
  useLayoutEffect(()=>{
   const entry=cache.current.get(state.currentIndex);
   if(!entry?.ready||!stage.current)return;
-  stage.current.replaceChildren(entry.image);stage.current.dataset.frameIndex=String(state.currentIndex);
+  document.querySelector('.opening-splash')?.remove();stage.current.replaceChildren(entry.image);stage.current.dataset.frameIndex=String(state.currentIndex);
   clearTimeout(intro.bootTimer);
   for(const [index,cached] of cache.current){if(index<state.currentIndex-1){cached.image.onload=null;cached.image.onerror=null;cache.current.delete(index);}}
   pump.current();
@@ -81,13 +81,14 @@ function Opening({sequence}:{sequence:Sequence}) {
   if(state.status!=='buffering')return;
   const timeout=setTimeout(()=>finish('buffer-timeout'),4000);return()=>clearTimeout(timeout);
  },[state.status,finish]);
- return <><div className="opening-stage" ref={stage} role="img" aria-label={sequence.title}/><button className="opening-skip" onClick={()=>finish('skip')}>Skip Intro <span aria-hidden="true">↗</span></button></>;
+ return <div className="opening-stage" ref={stage} role="img" aria-label={sequence.title}/>;
 }
 
 async function mount(){
  if(!intro?.enabled)return;
  const element=document.getElementById('opening-root')!;
- const root=createRoot(element);const abort=new AbortController();
+ const player=document.createElement('div');element.append(player);
+ const root=createRoot(player);const abort=new AbortController();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const onReduced=()=>{if(reduced.matches)intro.finish('reduced-motion');};
  const stop=()=>abort.abort();

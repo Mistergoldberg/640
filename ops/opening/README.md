@@ -4,7 +4,7 @@ Authority: `/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md`. Baselin
 
 The existing manifest album `640x480-2011-09-12` is **Backstage, A Life In A Day**, September 2011, 363 frames. Its original ordered references and 640 × 480 proportions are retained. The adapter uses the existing `playerReducer` and `usePlaybackClock`: default 100 ms/frame, 10 fps, nominal duration 36.3 seconds. No separate playback engine or media assets were created.
 
-The full-viewport black opening has one Skip Intro button (Escape also skips). Six decoded frames start playback; at most four image requests run concurrently and a rolling 24-frame window limits buffering. Decoded images are reused directly for display. The existing homepage prepares beneath the final frames; the last frame receives its full 100 ms interval before a 250 ms fade. Completion, Skip and failure dispose the player, image requests and timers. First-frame loading has a 10-second deadline; a stalled frame has a four-second deadline. Reduced motion, album/photo/hash links and history restoration bypass the intro. Native browser fullscreen is not forced without a user gesture.
+The existing animated splash and typography play once first (4.9 seconds), using the existing MP4 rendition of the GIF. Its last image stays visible while Backstage buffers; the homepage retains its normal looping splash after the opening. The full-viewport black Backstage opening has one Skip Intro button (Escape also skips). Six decoded frames start playback; at most four image requests run concurrently and a rolling 24-frame window limits buffering. Decoded images are reused directly for display. The existing homepage prepares beneath the final frames; the last frame receives its full 100 ms interval before a 250 ms fade. Completion, Skip and failure dispose the player, image requests and timers. First-frame loading has a 10-second deadline; a stalled frame has a four-second deadline. Reduced motion, album/photo/hash links and history restoration bypass the intro. Native browser fullscreen is not forced without a user gesture.
 
 ## Existing QA
 
@@ -16,12 +16,12 @@ The full-viewport black opening has one Skip Intro button (Escape also skips). S
 
 ## Measured acceptance
 
-| Profile | Network | First frame | Playback | Median / p95 interval |
+| Profile | Network | Splash starts | Backstage playback | Median / p95 interval |
 | --- | --- | --- | --- | --- |
-| Desktop, 1440 × 900 | 10 Mbps, 40 ms latency | 907 ms | 36,315 ms | 100 / 102 ms |
-| Mobile, 390 × 844 | 4 Mbps, 150 ms latency | 2,055 ms | 36,309 ms | 100 / 102 ms |
+| Desktop, 1440 × 900 | 10 Mbps, 40 ms latency | 525 ms | 36,313 ms | 100 / 101 ms |
+| Mobile, 390 × 844 | 4 Mbps, 150 ms latency | 1,031 ms | 36,304 ms | 100 / 101 ms |
 
-Both runs displayed all 363 exact frame IDs in order; all 363 media URLs returned 200. Peak concurrent image requests: four. Final-frame duration: 101 ms. No page errors, skipped frames or unintended loop. Desktop/mobile proportions and black margins were visually reviewed; a grid-sizing crop was corrected and viewport bounds rechecked. The unchanged homepage animation and album player resume normally.
+Both runs displayed all 363 exact frame IDs in order; all 363 media URLs returned 200. Peak concurrent image requests: four. Final-frame duration: 101–102 ms. Splash-to-Backstage buffering: 639 ms desktop / 1,616 ms mobile; no blank loading screen. No page errors, skipped frames or unintended loop. Desktop/mobile proportions and black margins were visually reviewed; a grid-sizing crop was corrected and viewport bounds rechecked. The unchanged homepage animation and album player resume normally.
 
 Skip/navigation, reduced motion, direct album/photo links, failed images, stalled buffering, missing module/manifest and protected-route authentication checks passed. Measurements are Chrome automation with network throttling, not physical iOS Safari or a guarantee for every connection.
 

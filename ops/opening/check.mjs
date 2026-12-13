@@ -5,7 +5,9 @@ const root=new URL('../../',import.meta.url);const sequence=JSON.parse(await fs.
 const media=new Set(sequence.frames.map(f=>f.src));const base='http://127.0.0.1:18084';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const observe=()=>{
- window.__openingCheck={frames:[],stop:null,disposed:null,reason:null};
+ window.__openingCheck={frames:[],stop:null,disposed:null,reason:null,splashStart:null,splashEnd:null,splashDuration:null};
+ document.addEventListener('playing',e=>{if(e.target.closest?.('.opening-splash'))window.__openingCheck.splashStart=performance.now();},true);
+ document.addEventListener('ended',e=>{if(e.target.closest?.('.opening-splash')){window.__openingCheck.splashEnd=performance.now();window.__openingCheck.splashDuration=e.target.duration;}},true);
  addEventListener('pixilation-intro-stop',()=>window.__openingCheck.stop=performance.now());
  addEventListener('pixilation-intro-dispose',()=>window.__openingCheck.disposed=performance.now());
  new MutationObserver(()=>{
@@ -21,14 +23,14 @@ async function complete(name,width,height,mbps,latency){
  client.on('Network.loadingFinished',e=>{if(requests.has(e.requestId)){inFlight--;const url=requests.get(e.requestId);transfer.set(url,(transfer.get(url)||0)+e.encodedDataLength);}});
  client.on('Network.loadingFailed',e=>{if(requests.has(e.requestId))inFlight--;});
  page.on('response',r=>{if(media.has(r.url()))responses.set(r.url(),r.status());});
- await page.goto(base+'/');await page.locator('.opening-stage img').waitFor({timeout:15000});startedBeforeFirst=requests.size;
+ await page.goto(base+'/');await page.locator('.opening-stage img').waitFor({timeout:60000});startedBeforeFirst=requests.size;
  const box=await page.locator('.opening-stage').boundingBox();const fit=await page.locator('.opening-stage img').evaluate(i=>getComputedStyle(i).objectFit);const imageBox=await page.locator('.opening-stage img').boundingBox();assert.equal(Math.round(imageBox.width),width);assert.equal(Math.round(imageBox.height),height);
  await page.locator('#opening-root').waitFor({state:'detached',timeout:100000});await page.locator('#grid .card').first().waitFor();const metrics=await page.evaluate(()=>window.__openingCheck);
- assert.equal(metrics.reason,'completed');assert.equal(metrics.frames.length,363);assert.deepEqual(metrics.frames.map(f=>f.id),sequence.frames.map(f=>String(f.id)));assert.equal(responses.size,media.size);assert.ok([...responses.values()].every(x=>x===200));assert.ok(metrics.stop-metrics.frames.at(-1).at>=95);assert.equal(fit,'contain');assert.equal(Math.round(box.width),width);assert.equal(Math.round(box.height),height);assert.deepEqual(errors,[]);
+ assert.ok(metrics.splashStart>0);assert.ok(metrics.splashEnd>metrics.splashStart);assert.ok(metrics.frames[0].at>=metrics.splashEnd);assert.equal(metrics.reason,'completed');assert.equal(metrics.frames.length,363);assert.deepEqual(metrics.frames.map(f=>f.id),sequence.frames.map(f=>String(f.id)));assert.equal(responses.size,media.size);assert.ok([...responses.values()].every(x=>x===200));assert.ok(metrics.stop-metrics.frames.at(-1).at>=95);assert.equal(fit,'contain');assert.equal(Math.round(box.width),width);assert.equal(Math.round(box.height),height);assert.deepEqual(errors,[]);
  const gaps=metrics.frames.slice(1).map((f,i)=>f.at-metrics.frames[i].at);const sorted=[...gaps].sort((a,b)=>a-b);
  const count=metrics.frames.length;await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>window.__openingCheck.frames.length),count);
  await page.locator('#grid .card').first().click();await page.frameLocator('#pixor-frame').locator('img').first().waitFor();assert.equal(await page.locator('#opening-root').count(),0);
- const result={profile:name,network:{mbps,latency},frames:metrics.frames.length,available:responses.size,firstFrameMs:Math.round(metrics.frames[0].at),playbackMs:Math.round(metrics.stop-metrics.frames[0].at),lastFrameMs:Math.round(metrics.stop-metrics.frames.at(-1).at),medianIntervalMs:Math.round(sorted[Math.floor(sorted.length/2)]),p95IntervalMs:Math.round(sorted[Math.floor(sorted.length*.95)]),maxIntervalMs:Math.round(Math.max(...gaps)),maximumImageRequests:maximum,requestedAtFirstObservation:startedBeforeFirst,mediaTransferredBytes:[...transfer.values()].reduce((a,b)=>a+b,0),homepageAlbums:await page.locator('#grid .card').count(),fullscreenViewport:true,preservesProportions:fit==='contain',errors};
+ const result={profile:name,network:{mbps,latency},frames:metrics.frames.length,available:responses.size,splashStartMs:Math.round(metrics.splashStart),splashDurationSeconds:metrics.splashDuration,splashToBackstageMs:Math.round(metrics.frames[0].at-metrics.splashEnd),firstFrameMs:Math.round(metrics.frames[0].at),playbackMs:Math.round(metrics.stop-metrics.frames[0].at),lastFrameMs:Math.round(metrics.stop-metrics.frames.at(-1).at),medianIntervalMs:Math.round(sorted[Math.floor(sorted.length/2)]),p95IntervalMs:Math.round(sorted[Math.floor(sorted.length*.95)]),maxIntervalMs:Math.round(Math.max(...gaps)),maximumImageRequests:maximum,requestedAtFirstObservation:startedBeforeFirst,mediaTransferredBytes:[...transfer.values()].reduce((a,b)=>a+b,0),homepageAlbums:await page.locator('#grid .card').count(),fullscreenViewport:true,preservesProportions:fit==='contain',errors};
  await context.close();console.log(JSON.stringify(result));return result;
 }
 try{
