@@ -39,3 +39,9 @@ Production, DNS, R2 publication, deletion and promotion require authorization wi
 Historical deployment/phase/iOS reports describe their stated commits and dates. They must not override current code and fresh evidence. Update the current runbook and feature register when behaviour or tooling changes. Report what changed, validation performed and material remaining uncertainty.
 
 GitHub enforcement and written policy are separate evidence. As observed on 2026-11-01, `main` had no branch protection, the repository had no rulesets, and Actions allowed all actions without SHA-pinning enforcement. Do not describe review/CI requirements as administratively enforced until fresh repository inspection proves that state.
+
+<!-- DEV-WORKFLOW-01 -->
+## Permanent development lifecycle (PIXOR)
+
+Read `/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md` before development; no local fallback if unavailable. Resolve the existing workspace from `/Users/jaredgoldberg/Development/nas-qa/tsa/ops/nas-qa-01/workspaces.json` and follow `/Users/jaredgoldberg/Development/nas-qa/tsa/ops/dev-workflow-01/README.md`. Start with the application's actual production release plus relevant content/media hashes, fetched Git refs and unfinished local work. Reuse permanent QA and existing guarded start/stop tooling. Production editorial work can continue independently of Git; reconcile affected objects before refresh and deployment. Code-only releases exclude databases/media; presentation changes need targeted migrations. Existing project restrictions take precedence; no production write, new full DB dump, unaccepted refresh policy or legacy cleanup is implied.
+<!-- /DEV-WORKFLOW-01 -->
