@@ -1,0 +1,7 @@
+{
+  "id": "PIXOR-MEDIA-RECOVERY",
+  "status": "Deferred; explicitly accepted for PIXOR-PROMOTE-01",
+  "gap": "Verified independent recovery of the existing PIXOR media library is not established by available evidence.",
+  "boundary": "Existing public R2 access is accepted. No library backup, migration, privatization, recursive hashing or media recovery exercise is part of this release.",
+  "next_action": "Separate owner-scoped infrastructure task; preserve existing media and access arrangements."
+}

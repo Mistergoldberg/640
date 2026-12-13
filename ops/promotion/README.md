@@ -1,15 +1,14 @@
 # PIXOR-PROMOTE-01
 
-Candidate only; production cutover is blocked pending Cloudflare media-host protection and applicable recovery/deployment evidence.
+Production release: `microsite-cb2b01f` at https://pixilation.org/; existing application at https://pixilation.org/full/. The accepted ten-file microsite payload is unchanged from `cb2b01f` (2,654,572 bytes). Production smoke testing identified and corrected Nginx index handling for the two directory URLs `/` and `/full/`.
 
-- Source: approved PIXAPP prototype `6e96b72`; `microsite/` preserves its design/player.
-- Protected dependency: deployed PIXOR `ec04b3e9566d94636aa638a68d5f073da01fc639`; leave `/var/www/pixilation.org/current` and its media in place.
-- Package: `python3 ops/promotion/package.py --prototype /absolute/path/to/pixilation-app/prototype`. Uses the existing manifest and dependency installation. Output and collection data stay ignored in `.local/`.
-- Preview: `python3 ops/promotion/preview.py` uses the existing permanent port and NAS guard. The staged `dist/` contains the deployed entry/bundles, public payload and existing local catalogue. Local-only authentication is in `.local/qa-auth.json`.
-- Public files: only `public-files.json`; images reuse their manifest-listed TSA production URLs. No photo-library transfer.
-- Nginx candidate: `nginx.conf`, preserving DNS/TLS/password file. Public root/player; protected `/full/` plus legacy assets/data/media. Protected responses prohibit caching.
-- Cutover after consolidated owner authorization: selectively upload the ten payload files to a new immutable microsite release; point `microsite-current` at it; install the reviewed Nginx config and necessary reviewed Cloudflare changes; validate then reload. Do not change the existing application pointer.
-- Rollback: restore the saved `.local/nginx-before.conf`, prior microsite pointer (or remove the newly created pointer), and recorded Cloudflare rules; validate/reload. Retain the old application and all media. Edge changes are not yet specified or authorized.
-- Retirement: keep PIXAPP prototype until production verification and independent recovery coverage are confirmed.
-
-Focused checks passed: 24 albums present; representative desktop playback, mobile album/photo deep link, deployed app at `/full/`, local anonymous 401 for protected routes/assets/data, and Nginx syntax (existing QA binary; TLS directives omitted only for local syntax validation). Production media-host check failed the requested protection boundary: anonymous HTTP 200, `public, max-age=31536000, immutable`. No production changes or new recovery exercise performed.
+- Existing application: `ec04b3e9566d94636aa638a68d5f073da01fc639`, release `9287a76d7d48b5f4571d06923d48bd59eb919a2fe9da7b1c019fad19b5a162fe`. Its `current` pointer, data and media remain in place.
+- Public files: exactly `public-files.json`, served through `/var/www/pixilation.org/microsite-current`. Collection images reuse their existing TSA URLs. No photo transfer or R2 change.
+- Authentication: existing password file protects `/full/`, legacy application assets/data/media, and non-public routes. Protected responses use `private, no-store`. Existing public R2 access is explicitly accepted.
+- Cloudflare: authenticated read confirmed no Cache Rules or Origin Rules entrypoint and an empty Page Rules list. No changes to Cloudflare, DNS or TLS.
+- Procedure: existing immutable-file staging and atomic-pointer promotion. `nginx.conf` is the installed configuration. Private deployment, payload, edge and recovery receipts are in ignored `.local/` and the encrypted release checkpoint.
+- Recovery: the previous application and four configuration/auth/TLS files were independently recovered from B2 snapshot `bb3cbfb8aed33802d6082062c60a1adba3aa3d01300ae77ffd8cad54079810a6`. The deployed release/configuration and prototype source/assets receive a separate verified encrypted checkpoint before prototype retirement. Media recovery remains separate accepted debt in `infrastructure-debt.json`.
+- Rollback: restore `/var/www/pixilation.org/releases/microsite-cb2b01f-rollback/nginx-before.conf` to `/etc/nginx/sites-available/pixilation.org`; validate with `nginx -t`, reload Nginx, confirm the original root password challenge, then remove only the newly created `microsite-current` pointer. Keep the existing application, media and immutable release files. The rollback was exercised automatically during failed origin readiness checks.
+- Verification: public entry and representative album playback pass through Cloudflare; `/full/`, legacy and nested data/assets/media/API paths return 401 with no-store; www redirects correctly. Signed-in production verification remains pending the existing credential or owner confirmation.
+- Local QA: `python3 ops/promotion/preview.py` uses permanent port 18084 and the existing NAS guard. Runtime data and local-only credentials remain ignored. The accepted QA implementation is unchanged.
+- Repackaging: `package.py --prototype PATH` is the original manifest-based assembly helper. After prototype retirement, restore its exact source/assets from the encrypted checkpoint when needed; do not repeat collection extraction. Existing `.local/payload/` is the sealed deployed payload.
