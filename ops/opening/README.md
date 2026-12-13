@@ -1,0 +1,32 @@
+# PIXOR-02 — local opening experiment
+
+Authority: `/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md`. Baseline: production `6d2cf35` / accepted microsite payload `cb2b01f`. This branch is local QA only; production, Nginx, Cloudflare, authentication and media configuration are unchanged.
+
+The existing manifest album `640x480-2011-09-12` is **Backstage, A Life In A Day**, September 2011, 363 frames. Its original ordered references and 640 × 480 proportions are retained. The adapter uses the existing `playerReducer` and `usePlaybackClock`: default 100 ms/frame, 10 fps, nominal duration 36.3 seconds. No separate playback engine or media assets were created.
+
+The full-viewport black opening has one Skip Intro button (Escape also skips). Six decoded frames start playback; at most four image requests run concurrently and a rolling 24-frame window limits buffering. Decoded images are reused directly for display. The existing homepage prepares beneath the final frames; the last frame receives its full 100 ms interval before a 250 ms fade. Completion, Skip and failure dispose the player, image requests and timers. First-frame loading has a 10-second deadline; a stalled frame has a four-second deadline. Reduced motion, album/photo/hash links and history restoration bypass the intro. Native browser fullscreen is not forced without a user gesture.
+
+## Existing QA
+
+- Build: `node microsite/opening/build.mjs` adapts the already available `dist/collection/collection.json`; no extraction or media transfer.
+- Start: `python3 ops/promotion/preview.py` uses the established NAS guard and permanent `http://127.0.0.1:18084/` runtime.
+- Focused checks: `node ops/opening/check.mjs` and `node ops/opening/check-boundaries.mjs`.
+- Runtime output stays in ignored `dist/`; evidence stays in ignored `ops/promotion/.local/pixor02-*.json`.
+- Revert the experiment by rebuilding the baseline index from Git and removing the three local `/opening/` outputs; the protected app and original player require no rebuild.
+
+## Measured acceptance
+
+| Profile | Network | First frame | Playback | Median / p95 interval |
+| --- | --- | --- | --- | --- |
+| Desktop, 1440 × 900 | 10 Mbps, 40 ms latency | 907 ms | 36,315 ms | 100 / 102 ms |
+| Mobile, 390 × 844 | 4 Mbps, 150 ms latency | 2,055 ms | 36,309 ms | 100 / 102 ms |
+
+Both runs displayed all 363 exact frame IDs in order; all 363 media URLs returned 200. Peak concurrent image requests: four. Final-frame duration: 101 ms. No page errors, skipped frames or unintended loop. Desktop/mobile proportions and black margins were visually reviewed; a grid-sizing crop was corrected and viewport bounds rechecked. The unchanged homepage animation and album player resume normally.
+
+Skip/navigation, reduced motion, direct album/photo links, failed images, stalled buffering, missing module/manifest and protected-route authentication checks passed. Measurements are Chrome automation with network throttling, not physical iOS Safari or a guarantee for every connection.
+
+## Hygiene and preservation
+
+Phase 0 reclaimed **3,409,916 bytes**: the recovered staging payload, three obsolete test artifacts, merged release branch and 13 nonexistent-worktree registrations. Their indexes matched preserved commits; one otherwise unreferenced commit was retained under `archive/pre-pixor-02-b26dda5f6eb7`. Two existing unrelated worktrees, all other branches/history, credentials, media, permanent QA and verified NAS/B2 recovery checkpoints remain intact. No PIXOR temporary containers/volumes were present. The previous PIXAPP prototype and temporary config were already retired.
+
+The pre-existing owner `AGENTS.md` framework-adoption edit is preserved and excluded from experiment commits. The owner-accepted independent media-recovery gap remains separate infrastructure debt. At this experiment's QA handoff, remove temporary screenshots/scripts, retain only the candidate, reusable QA output and compact verification/recovery receipts, and leave the requested preview available for owner review. Do not remove the new candidate as disposable work.

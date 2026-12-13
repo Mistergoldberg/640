@@ -1,7 +1,7 @@
 """Promotion routes for the existing guarded PIXOR preview."""
 import base64,hmac,json,pathlib,urllib.parse
 ROOT=pathlib.Path(__file__).resolve().parents[2]
-PUBLIC={'/'+p for p in json.loads((ROOT/'ops/promotion/public-files.json').read_text())}|{'/'}
+PUBLIC={'/'+p for p in json.loads((ROOT/'ops/promotion/public-files.json').read_text())}|{'/','/opening/bootstrap.js','/opening/index.js','/opening/sequence.json'}
 def handler(Base):
  class PromotionPreview(Base):
   def route(self):

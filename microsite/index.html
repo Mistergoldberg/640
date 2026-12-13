@@ -119,11 +119,17 @@ select{font-size:16px;min-height:48px;max-width:230px}.album-info .mono{font-siz
  .hero-line{font-size:24px;max-width:16ch;line-height:1.15;margin:12px 0}.hero .collection-link{font-size:14px;min-height:40px;padding:8px 0}
 }
 </style>
+<style>
+#opening-root{display:none}html.opening-active{background:#000}.opening-active body{overflow:hidden}.opening-active #homepage{visibility:hidden}.opening-active.opening-prepared #homepage{visibility:visible}.opening-active #opening-root{display:block;position:fixed;inset:0;z-index:10000;background:#000;opacity:1;transition:opacity .25s ease}.opening-active #opening-root.is-leaving{opacity:0;pointer-events:none}.opening-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}.opening-stage img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}.opening-skip{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #ffffff40;background:#0008;color:white;border-radius:2px;font:500 15px/1.2 Raleway,Arial,sans-serif;letter-spacing:.02em}.opening-skip:focus-visible{outline:2px solid white;outline-offset:4px}@media(prefers-reduced-motion:reduce){#opening-root{transition:none!important}}
+</style>
+<script src="./opening/bootstrap.js"></script>
 </head>
 <body>
+<div id="opening-root" role="region" aria-label="Opening sequence: Backstage, A Life In A Day"><button class="opening-skip" onclick="window.pixilationIntro.finish('skip')">Skip Intro ↗</button></div>
+<div id="homepage">
 <header class="site-header"><a class="brand" href="#splash" aria-label="Pixilation introduction">pixilation<span>·</span></a><nav class="section-nav mono" aria-label="Page sections"><a href="#splash" aria-current="location"><span>01</span> Intro</a><a href="#story"><span>02</span> Story</a><a href="#collection"><span>03</span> Collection</a></nav></header>
 <section class="hero" id="splash" aria-labelledby="title">
-<video id="splash-video" class="hero-art" src="./collection/pixilation-splash.mp4" width="2500" height="1564" muted loop playsinline preload="auto" aria-label="Animated illustration of a photographer with a digital camera"></video>
+<video id="splash-video" class="hero-art" src="./collection/pixilation-splash.mp4" width="2500" height="1564" muted loop playsinline preload="none" aria-label="Animated illustration of a photographer with a digital camera"></video>
 <div class="hero-copy">
 <p class="eyebrow mono">PHOTOGRAPHY IN MOTION · 2002–PRESENT</p>
 <h1 id="title">640 × 480</h1>
@@ -170,7 +176,10 @@ select{font-size:16px;min-height:48px;max-width:230px}.album-info .mono{font-siz
 <footer class="mono"><span>Pixilation / 640 × 480</span><span>Local prototype · Unpublished</span></footer>
 </div>
 <dialog id="lightbox" aria-label="Album player"><iframe id="pixor-frame" title="Album player" allow="fullscreen; clipboard-write" referrerpolicy="no-referrer"></iframe></dialog>
+</div>
 <script>
+if(window.pixilationIntro.enabled)document.getElementById('homepage').inert=true;
+window.pixilationHomeReady.then(()=>{
 'use strict';
 const $=id=>document.getElementById(id);
 const splash=$('splash'),splashVideo=$('splash-video');
@@ -319,6 +328,7 @@ new IntersectionObserver(entries=>{collectionVisible=entries[0].isIntersecting&&
 addEventListener('visibilitychange',scheduleRotation);
 reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)pauseRotation();});
 (async()=>{try{if(!allowedHosts.includes(location.hostname))throw Error('Unsupported host');const response=await fetch('./collection/collection.json',{cache:'no-store'});if(!response.ok)throw Error('Collection unavailable');const data=await response.json();galleries=data.galleries;if(!galleries?.length||galleries.some(g=>!g.frames?.length))throw Error('Incomplete collection');for(const year of [...new Set(galleries.map(g=>g.date.slice(0,4)))].sort().reverse()){const option=document.createElement('option');option.value=year;option.textContent=year;$('year').append(option);}$('status').hidden=true;render();restoreAlbum();}catch(error){$('status').textContent='The collection is temporarily unavailable. Please try again.';console.error(error.message);}})();
+});
 </script>
 </body>
 </html>
