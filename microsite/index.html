@@ -127,6 +127,8 @@ select{font-size:16px;min-height:48px;max-width:230px}.album-info .mono{font-siz
 </style>
 <style>
 #opening-root{display:none}html.opening-active{background:#000}.opening-active body{overflow:hidden}.opening-active #homepage{visibility:hidden}.opening-active.opening-prepared #homepage{visibility:visible}.opening-active #opening-root{display:block;position:fixed;inset:0;z-index:10000;background:#000;opacity:1;transition:opacity .25s ease}.opening-active #opening-root.is-leaving{opacity:0;pointer-events:none}.opening-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}.opening-stage img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}.opening-splash{position:absolute;inset:0;z-index:1}.opening-skip{z-index:2;position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));padding:12px 14px;border:1px solid #ffffff40;background:#0008;color:white;border-radius:2px;font:500 15px/1.2 Raleway,Arial,sans-serif;letter-spacing:.02em}.opening-skip:focus-visible{outline:2px solid white;outline-offset:4px}@media(prefers-reduced-motion:reduce){#opening-root{transition:none!important}}
+/* The mobile opening has no header; keep its content at the top. */
+@media(max-width:600px){.hero.opening-splash{padding-top:0;align-content:start}}
 </style>
 <script src="./opening/bootstrap.js"></script>
 </head>
