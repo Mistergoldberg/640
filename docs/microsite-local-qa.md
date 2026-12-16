@@ -1,6 +1,6 @@
 # Public microsite repair / local QA — December 15, 2026
 
-Authority: `/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md`, the sole workspace registry and `AGENTS.md`. Owner requested correction of the December 14 audit through local QA. The supplied START/CLOSE reference describes separate stages; this is START/development/acceptance preparation, not deployment or CLOSE authorization.
+Authority: `/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md`, the sole workspace registry and `AGENTS.md`. Owner requested correction of the December 14 audit through local QA. The owner subsequently confirmed acceptance and requested development closeout on December 15, 2026. This authorizes preserving the accepted branch and recovery evidence and stopping local QA; production deployment and administrative GitHub changes remain separate.
 
 ## Baseline and scope
 
@@ -20,7 +20,7 @@ Use the registered workspace and Node/npm pins. `npm ci` installs the lockfile.
 
 The old `microsite/player/build.mjs` and `microsite/opening/build.mjs` commands now delegate to the one public build. Historical `ops/opening/check*.mjs` scripts describe the older fixed filenames; use the current gate, which includes the full 363-frame order/final-frame contract, rather than those historical commands.
 
-Keep the foreground preview running for owner review at this stage. Stop its own process with Ctrl-C/SIGTERM at an authorized pause/closeout; the guard performs shutdown. Do not stop unrelated applications. Do not declare CLOSE or deployment complete merely because tests pass.
+Run the foreground preview during owner review. Stop its own process with Ctrl-C/SIGTERM at an authorized pause/closeout; the guard performs shutdown. Do not stop unrelated applications. Do not declare CLOSE or deployment complete merely because tests pass.
 
 ## Current behavior / acceptance contract
 
@@ -43,7 +43,13 @@ Final local verification: clean `npm ci` with Node 24.12.0/npm 11.6.2 reports ze
 
 An initial overlapping test run exposed a shared report-directory collision; the public gate now uses its own ignored output. A subsequent test caught an intro startup race, which was corrected with a one-second maximum bootstrap wait before falling back to the homepage. Final results above supersede those intermediate runs. The local Lighthouse snapshot reports accessibility/best-practices/SEO 100/100/100 and no label-content-name mismatch; optional agentic-browsing suggestions remain outside scope. This snapshot is not a production SEO or physical-device certification. A separate real-media check decoded and played the Backstage album without console errors. The 390px reduced-motion hero was visually inspected.
 
-The generated index is 8,065 bytes rather than the 1,390,269-byte complete collection JSON. Full collection bytes and every original public preview file checked at preflight remain unchanged. The source publication data has not been reordered or republished. Owner visual acceptance, any deployment, GitHub hosted checks/administrative activation and CLOSE remain pending.
+The generated index is 8,065 bytes rather than the 1,390,269-byte complete collection JSON. Full collection bytes and every original public preview file checked at preflight remain unchanged. The source publication data has not been reordered or republished. Owner acceptance was confirmed December 15, 2026; deployment and GitHub administrative activation remain pending.
+
+## Accepted development closeout
+
+The owner accepted candidate `864c78ecf66ac05074a29d3e0b4deb6a6ded3521` with “confirmed. close out dev work”. Its artifact tree is `6bcf4615f50bdf07f89ec7b134bc22256973896708aeb7ec35d979ec41d1ef00` and source tree is `30ed1f23ef01de5f71287af33b1d355c01d28323afe3cf89b2ff6f377c626c0f`. Closeout documentation does not change application behavior. The branch `fix/microsite-local-qa` is intentionally undeployed; `main`, the protected archive and the other worktrees remain preserved. Production was freshly checked and still resolves to `microsite-baa5df7` with index SHA-256 `39996b0705ee5a3706fe2f3c530a008f8f264177dc2280d99af50b168c733298`.
+
+The final operational receipt is `ops/promotion/.local/repair-2026-12-15/closeout.json`. It records actual Git publication, existing encrypted development recovery, artifact preservation and guarded preview shutdown. The permanent runtime and current candidate remain available for reuse. PIXOR has no local database export requirement. Existing original-media recovery debt and the pending broader recovery schedule are unchanged. Production promotion requires its exact candidate/rollback review and separate authorization.
 
 Production must retain the exact current release for rollback, preserve existing public legacy routes for cached pages, add only the candidate manifest's exact public routes, and keep the protected archive/authentication untouched. New routing/security headers and GitHub administrative controls need their applicable approval. Re-run the shared deployment identity gate and current production checks at that future authorized step.
 
