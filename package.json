@@ -15,7 +15,7 @@
     "test:browser": "playwright test",
     "test:browser:matrix": "PIXILATION_BROWSER_MATRIX=1 playwright test",
     "build": "node scripts/build.mjs",
-    "preview": "vite preview --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1 --outDir dist-archive",
     "import:year": "node scripts/retired-publication-command.mjs import",
     "import:2013:sample": "node scripts/retired-publication-command.mjs sample-import",
     "import:2013": "node scripts/retired-publication-command.mjs import",
@@ -23,16 +23,19 @@
     "archive:inventory": "node scripts/archive-inventory.mjs",
     "release:audit": "node scripts/release-audit.mjs",
     "media:upload:dry-run": "node scripts/retired-publication-command.mjs upload",
-    "media:upload": "node scripts/retired-publication-command.mjs upload"
+    "media:upload": "node scripts/retired-publication-command.mjs upload",
+    "build:microsite": "node scripts/build-microsite.mjs",
+    "typecheck:microsite": "tsc -p tsconfig.microsite.json",
+    "test:microsite": "playwright test --config microsite/playwright.config.ts"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "^5.0.0",
+    "@vitejs/plugin-react": "^5.2.0",
     "exifr": "^7.1.3",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "sharp": "^0.35.4",
-    "vite": "^6.0.0"
+    "sharp": "^0.35.6",
+    "vite": "^7.3.8"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
@@ -40,6 +43,7 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "typescript": "^5.7.2",
-    "vitest": "^2.1.9"
+    "vitest": "^5.1.2",
+    "esbuild": "^0.28.2"
   }
 }

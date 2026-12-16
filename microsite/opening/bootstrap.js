@@ -2,7 +2,7 @@
 window.pixilationHomeReady=new Promise(resolve=>{
  const allowedHost=['pixilation.org','www.pixilation.org','127.0.0.1','localhost','[::1]'].includes(location.hostname);
  const navigation=performance.getEntriesByType('navigation')[0];
- const enabled=allowedHost&&!location.search&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&navigation?.type!=='back_forward';
+ const enabled=!window.pixilationHomeStarted&&allowedHost&&!location.search&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&navigation?.type!=='back_forward';
  let prepared=false,finished=false;
  const prepare=()=>{if(prepared)return;prepared=true;document.documentElement.classList.add('opening-prepared');resolve();};
  const finish=reason=>{
@@ -17,6 +17,7 @@ window.pixilationHomeReady=new Promise(resolve=>{
  const start=()=>{
   if(finished)return;
   const opening=document.getElementById('opening-root');
+  opening.querySelector('.opening-skip').addEventListener('click',()=>finish('skip'));
   const splash=document.getElementById('splash').cloneNode(true);
   splash.removeAttribute('id');splash.removeAttribute('aria-labelledby');splash.classList.add('opening-splash');
   splash.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
@@ -26,7 +27,7 @@ window.pixilationHomeReady=new Promise(resolve=>{
   const stopSplash=()=>{video.pause();video.onended=null;video.onerror=null;video.ontimeupdate=null;removeEventListener('keydown',escape);motion.removeEventListener('change',changed);};
   const next=()=>{
    if(finished)return;stopSplash();deadline();
-   const module=document.createElement('script');module.type='module';module.src='./opening/index.js';module.onerror=()=>finish('unavailable');document.head.append(module);
+   const module=document.createElement('script');module.type='module';module.src=__OPENING_MODULE__;module.onerror=()=>finish('unavailable');document.head.append(module);
   };
   const escape=e=>{if(e.key==='Escape')finish('skip');};
   const motion=matchMedia('(prefers-reduced-motion: reduce)');const changed=()=>{if(motion.matches)finish('reduced-motion');};

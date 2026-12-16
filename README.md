@@ -1,8 +1,26 @@
 # 640 / Pixilation.org
 
-Public, read-only photo archive and player built with React, TypeScript and Vite.
+Public microsite and separate authenticated photo archive, built with React, TypeScript and Vite.
 
-The [December landing page](docs/landing-page-12-26.md) adds the supplied desktop
+The public homepage source is `microsite/`. Its reproducible build uses the exact
+already-published collection inputs in `microsite/collection/`; it never imports
+originals or reads the protected archive output. The full archive source remains
+`src/`. Read [the current public-site QA procedure](docs/microsite-local-qa.md)
+before building, previewing or preparing a release.
+
+```sh
+npm ci
+npm run build:microsite          # public candidate: dist/microsite/
+python3 ops/promotion/preview.py # registered guarded QA: http://127.0.0.1:18084/
+```
+
+The archive's `npm run build` now writes `dist-archive/`, preserving the permanent
+microsite preview and existing protected QA archive. The public site's focused
+gate is `npm run test:microsite`; against the already-running guarded preview,
+use `PIXOR_QA_URL=http://127.0.0.1:18084 npm run test:microsite`. The gate checks
+source/build identity before testing. Deployment remains a separate authorized step.
+
+The historical [December landing page](docs/landing-page-12-26.md) added the supplied desktop
 and mobile hero with a link into the server-protected archive. Its Nginx routing
 template requires deployment integration; a Git push does not activate it.
 
@@ -40,7 +58,7 @@ Production builds default to the public media host https://media.pixilation.org/
 
 Feature switches accept 1 or case-insensitive true in application code. Query parameter debug=1 enables local diagnostic UI even in production builds. These public values must never contain credentials.
 
-Builds use the runtime pinned in `.nvmrc` and write `dist/build-identity.json` with source, dirty state, runtime, lockfile, flags, catalogue and artifact identities. Browser acceptance starts its own strict-port build and verifies that manifest. See [browser acceptance contracts](docs/browser-acceptance.md).
+Archive builds use the runtime pinned in `.nvmrc` and write `dist-archive/build-identity.json` with source, dirty state, runtime, lockfile, flags, catalogue and artifact identities. Browser acceptance starts its own strict-port build and verifies that manifest. See [browser acceptance contracts](docs/browser-acceptance.md).
 
 ## Release tooling status
 

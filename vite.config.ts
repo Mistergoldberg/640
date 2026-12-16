@@ -123,6 +123,8 @@ export default defineConfig(({ mode }) => {
   const { base, mediaBaseUrl } = resolveDeploymentConfig(mode, loadEnv(mode, appRoot, "VITE_"));
   return {
     base,
+    // Keep the existing Vite 6 browser target when upgrading the build toolchain.
+    build: { outDir: 'dist-archive', target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'] },
     define: { "import.meta.env.VITE_MEDIA_BASE_URL": JSON.stringify(mediaBaseUrl) },
     plugins: [react(), ...(mode !== "production" && !mediaBaseUrl ? [localGeneratedMedia(base)] : [])],
     server: {

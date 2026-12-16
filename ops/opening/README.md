@@ -1,5 +1,9 @@
 # PIXOR-02 — opening sequence
 
+For the current local repair candidate and replacement build/test commands, use
+[public microsite local QA](../../docs/microsite-local-qa.md). The production
+records and fixed-filename commands below describe their stated historical releases.
+
 Authority: `/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md`. Baseline: production `6d2cf35` / accepted microsite payload `cb2b01f`. Owner authorized production promotion after accepting the local sequence. The release enables the public hostname and adds only three exact public opening-file routes; Cloudflare, authentication and media configuration remain unchanged.
 
 The existing manifest album `640x480-2011-09-12` is **Backstage, A Life In A Day**, September 2011, 363 frames. Its original ordered references and 640 × 480 proportions are retained. The adapter uses the existing `playerReducer` and `usePlaybackClock`: default 100 ms/frame, 10 fps, nominal duration 36.3 seconds. No separate playback engine or media assets were created.

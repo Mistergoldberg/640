@@ -1,0 +1,11 @@
+{
+  "source_commit": "baa5df7d239980ce559db4be2138881d3d26f25e",
+  "release": "microsite-baa5df7",
+  "note": "Exact already-public release inputs; no import, reordering or media publication. Poster extracted at 4.8 seconds from the accepted splash video.",
+  "files": {
+    "pretec.JPG": "26e438b843e988e46111c52a670837f43539d28c51dc0715828530b8b4483c10",
+    "splash-poster.jpg": "2a294e2f28ec385bd437115f3b33c801df40d6b2347f9ee0e241a0c635357488",
+    "pixilation-splash.mp4": "8714491095ade16159c00e4aaa92129f9526199368ec3023e1ee9f315bea7ac6",
+    "collection.json": "1b3ae54aa012f18d250d43edaab70559d445da0ecda3a08d678171ea18234235"
+  }
+}

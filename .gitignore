@@ -22,3 +22,7 @@ microsite/player/player.js
 microsite/player/player.js.LEGAL.txt
 __pycache__/
 *.pyc
+
+# Separate protected-archive build output
+dist-archive/
+test-results-microsite/

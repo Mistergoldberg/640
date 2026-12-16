@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { publicBuildSettings } from "./public-build-settings.mjs";
 
 const APP_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DIST_ROOT = path.join(APP_ROOT, "dist");
+const DIST_ROOT = path.join(APP_ROOT, "dist-archive");
 
 function command(commandName, args, options = {}) {
   return execFileSync(commandName, args, { cwd: APP_ROOT, encoding: "utf8", ...options }).trim();
@@ -60,7 +60,7 @@ const buildCommit = suppliedBuildCommit || `${sourceCommit}${dirtyPaths.length ?
 buildEnvironment = { ...process.env, VITE_BUILD_COMMIT: buildCommit };
 
 runNode("node_modules/typescript/bin/tsc", ["--noEmit"]);
-runNode("node_modules/vite/bin/vite.js", ["build"]);
+runNode("node_modules/vite/bin/vite.js", ["build", "--outDir", DIST_ROOT]);
 
 const [lockfile, catalogue, artifacts] = await Promise.all([
   fs.readFile(path.join(APP_ROOT, "package-lock.json")),

@@ -1,6 +1,6 @@
 # Browser acceptance contracts
 
-`npm run test:browser` is the deterministic default current-catalogue gate. It builds and starts its own strict-port server, rejects an unrelated process already using the port, verifies `dist/build-identity.json`, derives years and representative photos from `public/data`, and stubs public media with a synthetic JPEG. It covers newest-year selection, bounded rendering, adjacent navigation, Back/Forward, oldest-year restoration, photo deep links, player open/close, portrait/landscape decoding, normal/debug diagnostic visibility, redacted clipboard export and malformed-catalogue retry recovery.
+`npm run test:browser` is the deterministic default current-catalogue gate. It builds and starts its own strict-port server, rejects an unrelated process already using the port, verifies `dist-archive/build-identity.json`, derives years and representative photos from `public/data`, and stubs public media with a synthetic JPEG. It covers newest-year selection, bounded rendering, adjacent navigation, Back/Forward, oldest-year restoration, photo deep links, player open/close, portrait/landscape decoding, normal/debug diagnostic visibility, redacted clipboard export and malformed-catalogue retry recovery.
 
 The synthetic image boundary makes this gate deterministic. It does not verify real R2 bytes, caching, metadata privacy, live SoundCloud, native WebKit/fullscreen, or physical iPhone behavior.
 
@@ -16,4 +16,6 @@ PIXILATION_EXPECTED_BUILD_COMMIT=<40-character-source-sha> \
 npm run test:browser
 ```
 
-Feature flags accept `1` or case-insensitive `true`. The default gate records both retained flags as disabled. For a local matrix profile, set both flags, set a descriptive `PIXILATION_ACCEPTANCE_PROFILE`, then run `npm run test:browser:matrix`. Set `PIXILATION_EXPECT_CLEAN_BUILD=1` when the artifact must come from a clean exact source commit.
+Feature flags accept `1` or case-insensitive `true`. The default gate records homepage autoplay off and seamless year segments on. For a local matrix profile, set both flags, set a descriptive `PIXILATION_ACCEPTANCE_PROFILE`, then run `npm run test:browser:matrix`. Set `PIXILATION_EXPECT_CLEAN_BUILD=1` when the artifact must come from a clean exact source commit.
+
+The separate public microsite uses `npm run test:microsite`, with exact source/artifact identity, desktop/mobile regression coverage and its own report directory. See [the public microsite QA procedure](microsite-local-qa.md). Neither its build nor the archive build overwrites the permanent protected QA archive.

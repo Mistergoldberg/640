@@ -96,7 +96,7 @@ async function mount(){
  addEventListener('pixilation-intro-dispose',dispose,{once:true});addEventListener('pixilation-intro-stop',stop);
  reduced.addEventListener('change',onReduced);
  try{
-  const response=await fetch('./opening/sequence.json',{signal:abort.signal});if(!response.ok)throw Error('Sequence unavailable');
+  const response=await fetch(__OPENING_SEQUENCE__,{signal:abort.signal});if(!response.ok)throw Error('Sequence unavailable');
   const sequence:Sequence=await response.json();
   if(sequence.slug!=='640x480-2011-09-12'||sequence.frames.length!==363||sequence.frames.some(f=>!f.src.startsWith('https://thesubversiveartist.com/wp-content/uploads/')))throw Error('Unexpected sequence');
   if(intro.enabled)root.render(<Opening sequence={sequence}/>);
