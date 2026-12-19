@@ -121,3 +121,5 @@ select{font-size:16px;min-height:48px;max-width:230px}.album-info .mono{font-siz
 
 /* The intro uses the same isolated, fully interactive album player. */
 #opening-player{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+/* Skip restores reading focus to this heading; it is not an interactive control. */
+#title[tabindex="-1"]:focus{outline:none}
