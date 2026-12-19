@@ -1616,7 +1616,7 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
         <div className="player-topbar">
           <div className="player-topbar__actions">
             <button className={introMode ? "intro-exit" : "icon-button"} type="button" onClick={close} disabled={onboardingActive && !introMode} aria-label={introMode ? "Skip intro" : "Close"} title={introMode ? "Skip intro" : "Close"}>
-              {introMode ? <>Skip intro <X aria-hidden="true" size={18} /></> : <X aria-hidden="true" size={22} strokeWidth={2.2} />}
+              {introMode ? <>Skip Intro <svg className="intro-exit__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14" /></svg></> : <X aria-hidden="true" size={22} strokeWidth={2.2} />}
             </button>
           </div>
           <div className="player-counter sr-only" aria-live="polite">

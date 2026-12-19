@@ -175,14 +175,21 @@ test('one splash cycle, exact instruction icons, all Backstage frames, replay wi
   await expect(frame.locator('.player-onboarding')).toHaveCount(0);
   await frame.getByRole('button',{name:'Skip intro',exact:true}).click();
   await expect(page.locator('#opening-root')).toHaveCount(0);
-  await expect(page).toHaveURL(/#collection$/);
-  await expect(page.locator('#collection-title')).toBeFocused();
+  await expect(page).toHaveURL(/#splash$/);
+  await expect(page.locator('#title')).toBeFocused();
   await expect(page.locator('#grid .card')).toHaveCount(catalogue.galleries.length);
 });
 
 test('intro hands off to pause, frame navigation, speed, screen mode and existing Help', async ({page}) => {
   const frame=await startIntro(page);
   const player=frame.getByRole('dialog',{name:'Photo player',exact:true});
+  await expect(player).toHaveAttribute('data-player-onboarding-phase','instruction-2',{timeout:12_000});
+  const cueClear=await player.evaluate(el=>{
+    const cue=el.querySelector('.player-onboarding__center-prompt--controls')!.getBoundingClientRect();
+    const control=el.querySelector('[data-player-control="speed"]')!.getBoundingClientRect();
+    return cue.bottom<=control.top || cue.right<=control.left || cue.left>=control.right;
+  });
+  expect(cueClear).toBe(true);
   await expect(player).toHaveAttribute('data-player-onboarding-phase','completed',{timeout:12_000});
   await frame.getByRole('button',{name:'Pause',exact:true}).last().click();
   await expect(player).toHaveAttribute('data-player-status','explicitly-paused');
@@ -200,8 +207,7 @@ test('intro hands off to pause, frame navigation, speed, screen mode and existin
   await page.setViewportSize({width:844,height:390});
   // The landscape navigation rail must leave Help and Skip independently usable.
   await expect.poll(async()=>frame.locator('.player-overlay').evaluate(el=>{
-    const selectors=['.intro-exit','.player-help','[data-player-control="back"]'];
-    const rects=selectors.map(selector=>el.querySelector(selector)!.getBoundingClientRect());
+    const rects=[...el.querySelectorAll('.intro-exit,.player-help,[data-player-control]')].map(control=>control.getBoundingClientRect()).filter(r=>r.width>0 && r.height>0);
     return rects.every((r,i)=>r.left>=0 && r.right<=innerWidth && r.top>=0 && r.bottom<=innerHeight &&
       rects.every((s,j)=>i===j || r.right<=s.left || s.right<=r.left || r.bottom<=s.top || s.bottom<=r.top));
   })).toBe(true);
@@ -209,7 +215,7 @@ test('intro hands off to pause, frame navigation, speed, screen mode and existin
   await expect(player).toHaveAttribute('data-player-onboarding-phase','instruction-1');
   await frame.getByRole('button',{name:'Skip intro',exact:true}).click();
   await expect(page.locator('#opening-player')).toHaveCount(0);
-  await expect(page).toHaveURL(/#collection$/);
+  await expect(page).toHaveURL(/#splash$/);
   await page.locator('#grid .card').first().click();
   await expect(page.frameLocator('#pixor-frame').locator('.player-onboarding')).toHaveCount(0);
 });
@@ -218,11 +224,16 @@ test('Skip remains keyboard accessible during instructions and removes the intro
   const frame=await startIntro(page);
   await expect(frame.locator('.player-onboarding')).toBeVisible({timeout:10_000});
   const skip=frame.getByRole('button',{name:'Skip intro',exact:true});
+  await expect(skip.locator('svg path')).toHaveAttribute('d','M5 19 19 5M5 5h14v14');
+  const placement=await skip.evaluate(el=>{const r=el.getBoundingClientRect();return {right:innerWidth-r.right,bottom:innerHeight-r.bottom};});
+  expect(placement.right).toBeCloseTo(24,0);expect(placement.bottom).toBeCloseTo(24,0);
   await skip.focus();await expect(skip).toBeFocused();await skip.press('Space');
   await expect(page.locator('#opening-player')).toHaveCount(0);
-  await expect(page.locator('#collection-title')).toBeFocused();
+  await expect(page.locator('#title')).toBeFocused();
   await expect(page.locator('#grid .card')).toHaveCount(catalogue.galleries.length);
   expect(await page.locator('#homepage').evaluate(el=>el.inert)).toBe(false);
+  await expect(page).toHaveURL(/#splash$/);
+  await expect.poll(()=>page.locator('#splash-video').evaluate((video:HTMLVideoElement)=>!video.paused && video.currentTime>0)).toBe(true);
 });
 
 test('Escape exits instructions and motion preference changes dispose playback', async ({page}) => {

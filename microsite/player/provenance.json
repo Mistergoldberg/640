@@ -32,7 +32,7 @@
     "Original help screens and timings restored; only music step omitted with owner confirmation",
     "Raleway served locally with included OFL license; source: Google Fonts Raleway",
     "First ready frame starts playback immediately, bypassing initial-delay state",
-    "Landing intro reuses this player: exact browse/speed icons and timings auto-advance once on desktop and mobile over Backstage images, then full controls; Skip intro exits to collection. Ordinary album Help remains opt-in."
+    "Landing intro reuses this player: exact browse/speed icons and timings auto-advance once on desktop and mobile over Backstage images, then full controls; Skip intro returns to the landing animation. Ordinary album Help remains opt-in."
   ],
   "prototypeCommit": "6e96b72"
 }

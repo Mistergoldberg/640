@@ -2021,11 +2021,12 @@ html[data-debug-safe-area] .archive-diagnostic-safe-area {
 /* Keep the intro exit available while instructions and playback are running. */
 .player-overlay[data-player-intro] .player-topbar {
   position: fixed;
-  top: max(16px, env(safe-area-inset-top));
-  right: max(16px, env(safe-area-inset-right));
-  bottom: auto;
+  top: auto;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
   left: auto;
   width: auto;
+  height: auto;
   z-index: 14;
   opacity: 1;
   pointer-events: auto;
@@ -2040,17 +2041,50 @@ html[data-debug-safe-area] .archive-diagnostic-safe-area {
   border-radius: 2px;
   background: #0008;
   color: white;
-  font: 500 15px/1.2 Raleway, sans-serif;
+  font: 500 15px/1.2 Raleway, Arial, sans-serif;
+  letter-spacing: .02em;
   cursor: pointer;
 }
+.intro-exit__arrow {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
 .intro-exit:focus-visible { outline: 2px solid white; outline-offset: 4px; }
-.player-overlay[data-player-intro] .player-topbar__actions { width: auto; }
+.player-overlay[data-player-intro] .player-topbar__actions { width: auto; height: auto; }
 .player-overlay[data-player-intro] .player-help {
   top: max(16px, env(safe-area-inset-top));
   right: auto;
   left: max(16px, env(safe-area-inset-left));
 }
+@media (max-width: 720px) {
+  .player-overlay[data-player-intro] .player-controls {
+    bottom: calc(max(24px, env(safe-area-inset-bottom)) + 64px);
+  }
+  .player-overlay[data-player-intro] .player-onboarding__center-prompt--controls {
+    bottom: calc(max(24px, env(safe-area-inset-bottom)) + 132px);
+  }
+}
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 460px) {
+  .player-overlay[data-player-intro] .player-controls { bottom: auto; }
+  .player-overlay[data-player-intro] .player-controls > .icon-button--speed,
+  .player-overlay[data-player-intro] .speed-menu {
+    bottom: calc(max(24px, env(safe-area-inset-bottom)) + 64px);
+  }
+  .player-overlay[data-player-intro] .speed-menu {
+    max-height: calc(100dvh - 112px);
+    overflow-y: auto;
+  }
+  .player-overlay[data-player-intro] .player-onboarding__center-prompt--controls {
+    bottom: calc(max(24px, env(safe-area-inset-bottom)) + 174px);
+  }
   .player-overlay[data-player-intro] .player-help {
     top: max(2px, env(safe-area-inset-top));
     left: max(2px, env(safe-area-inset-left));
