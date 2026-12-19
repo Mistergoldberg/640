@@ -1,8 +1,29 @@
-# Public microsite repair / local QA — December 15, 2026
+# Public microsite / local QA
+
+## Landing intro development cycle — December 18, 2026
+
+Canonical authority: [/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md](/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md), the registered PIXOR workspace and `AGENTS.md`. The owner requested a new local development cycle and confirmed that **Skip intro exits to album selection**. Scope is the public landing intro and focused regression checks; production promotion is not authorized.
+
+Starting branch `fix/microsite-local-qa`, clean HEAD `11e2a85c37576861622392a9c79eea683b27ad77`, was fetched without merging or resetting; no stashes existed. Work continues on `feature/landing-player-intro`, preserving the prior accepted, undeployed repairs. The required preflight receipt is `/Users/jaredgoldberg/Development/nas-qa/tsa-runtime/evidence/workflow-preflight-pixor-20261219T033921930388Z.json`. Its archive probe remains distinct from the public microsite: a separate read-only SSH check confirmed `/var/www/pixilation.org/releases/microsite-baa5df7`, index SHA-256 `39996b0705ee5a3706fe2f3c530a008f8f264177dc2280d99af50b168c733298`, and collection SHA-256 `1b3ae54aa012f18d250d43edaab70559d445da0ecda3a08d678171ea18234235`. No content refresh is needed.
+
+Acceptance and behavior:
+
+- One existing splash animation cycle, then the real Backstage player in an isolated iframe using the same player bundle, CSS and exact instruction icons as album playback.
+- The existing next/previous demonstration runs once (four 700ms cues), followed by the speed-control cue (1,100ms), on desktop and mobile. The photographs are from Backstage. Instructions start only after the first image is ready, then playback starts at the existing 100ms pace with full controls.
+- The tour runs once per landing intro. Replay does not repeat it; Help remains available on demand. Ordinary album/deep-link entry remains unchanged.
+- Skip intro remains available during instructions and playback. It disposes the player and returns to `#collection`, with keyboard focus on the collection heading. Escape also exits. At the album's final frame the player stays available with Replay; the prior automatic exit after frame 363 is intentionally replaced.
+- Reduced-motion visits, deep links and history restoration retain their bypass. A changed motion preference disposes the intro. Existing startup deadlines release the homepage if the module, album or first image cannot become ready.
+- All 363 Backstage frames and publication inputs remain unchanged. The prior generated sequence JSON remains published for compatibility, while the intro now loads the same bounded album manifest as the normal player. No archive source, media or publication authority is changed.
+
+Use the existing build, guarded preview and focused gate below. Installation uses the committed lockfile with Node 24.12.0/npm 11.6.2. Browser checks substitute known media and do not establish physical Safari or remote-library availability. Visual owner acceptance remains pending.
+
+December 18 validation: clean `npm ci --no-audit --no-fund` completed with Node 24.12.0/npm 11.6.2; `npm test` passed 181 unit tests and four contract tests. Both `npm run build:microsite` (strict unused-local/parameter checks included) and `npm run build` passed. The isolated public gate passed 32/32; after correcting landscape Help spacing, `PIXOR_QA_URL=http://127.0.0.1:18084 npm run test:microsite` passed **32/32, zero failures/skips**, including full Backstage order, replay, control handoff, landscape control separation, keyboard exit, reduced motion, failure recovery and existing album history. Build flags remain homepage autoplay off / seamless year segments on; the landing tour is a separate microsite behavior. The archive browser matrix was not rerun because protected archive source is unchanged.
+
+Real-photo Chrome inspection at 1440×900, 390×844 and 844×390 confirmed decoded 640×480 images, visible instructions/controls, usable exit and no page errors. This is browser emulation, not physical Safari acceptance. Baseline, screenshots, build identities and validation receipt are retained in ignored `ops/promotion/.local/intro-2026-12-18/`. The initial sandbox attempt could not bind the test port; the authorized localhost rerun passed. Guarded QA remains running for owner review. Production remains undeployed.
+
+## December 15 baseline and scope
 
 Authority: `/Volumes/Development-QA/DEVELOPMENT-OPERATING-FRAMEWORK.md`, the sole workspace registry and `AGENTS.md`. Owner requested correction of the December 14 audit through local QA. The owner subsequently confirmed acceptance and requested development closeout on December 15, 2026. This authorizes preserving the accepted branch and recovery evidence and stopping local QA; production deployment and administrative GitHub changes remain separate.
-
-## Baseline and scope
 
 Public production remains `microsite-baa5df7`, source `baa5df7d239980ce559db4be2138881d3d26f25e`. Fresh SSH hashes matched the audit for index, opening/player bundles and collection. The workflow preflight receipt is `workflow-preflight-pixor-20261216T023358717290Z.json` (UTC; December 15 Toronto); its historical probe addresses the protected archive, so the public identity was checked separately. The existing untracked audit report was preserved. No content refresh was needed and no WordPress synchronization policy applies to this static site.
 
@@ -22,7 +43,7 @@ The old `microsite/player/build.mjs` and `microsite/opening/build.mjs` commands 
 
 Run the foreground preview during owner review. Stop its own process with Ctrl-C/SIGTERM at an authorized pause/closeout; the guard performs shutdown. Do not stop unrelated applications. Do not declare CLOSE or deployment complete merely because tests pass.
 
-## Current behavior / acceptance contract
+## December 15 repair behavior / acceptance contract
 
 - A failed optional opening bootstrap no longer prevents collection initialization. Intro Skip, reduced-motion bypass and album/photo links remain supported.
 - Opening and closing an album create/dispose an iframe browsing context without navigating it to `about:blank`, preserving parent Back/Forward entries and focus restoration.
@@ -33,7 +54,7 @@ Run the foreground preview during owner review. Stop its own process with Ctrl-C
 - Canonical/Open Graph tags, robots and sitemap resources are prepared. Scripts/styles/data use hashed filenames; player HTML receives a versioned URL. Public routes and production headers must be integrated through the reviewed deployment package, not copied as an unreviewed broad location rule.
 - CI runs the public-site gate on PRs and main/fix/feature pushes alongside the archive tests. This is workflow configuration, not administrative GitHub enforcement. Branch protection and main reconciliation remain separate approval/acceptance items.
 
-## Validation and handoff
+## December 15 validation and handoff
 
 The browser gate uses synthetic replacement media for isolated interaction checks. It cannot certify all remote photographs, metadata privacy, physical Safari, image geometry or media recovery. Owner visual/editorial acceptance is required before production promotion.
 

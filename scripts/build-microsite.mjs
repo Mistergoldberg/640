@@ -59,7 +59,7 @@ for (const {frames, ...album} of collection.galleries) {
   summaries.push({...album, frameCount: frames.length, manifest});
 }
 const indexPath = await versioned('collection/index.json', JSON.stringify({galleries: summaries}));
-const sequencePath = await versioned('opening/sequence.json', JSON.stringify(opening));
+await versioned('opening/sequence.json', JSON.stringify(opening));
 for (const name of ['collection/collection.json', 'collection/pretec.JPG', 'collection/pixilation-splash.mp4', 'collection/splash-poster.jpg', 'player/fonts/raleway-0.woff2', 'player/fonts/OFL.txt', 'favicon.svg']) await write(name, await fs.readFile(path.join(source, name)));
 const defines = {
   'process.env.NODE_ENV': '"production"',
@@ -76,7 +76,7 @@ const playerCSS = await versioned('player/styles.css', await fs.readFile(path.jo
 const playerHTML = (await fs.readFile(path.join(source, 'player/index.html'), 'utf8'))
   .replace('./player.js', '../' + playerJS).replace('./styles.css', '../' + playerCSS);
 await write('player/index.html', playerHTML);
-const openingJS = await bundle('opening/entry.tsx', 'opening/index.js', {'__OPENING_SEQUENCE__': JSON.stringify('./' + sequencePath)});
+const openingJS = await bundle('opening/entry.tsx', 'opening/index.js', {'__PLAYER_PAGE_VERSION__': JSON.stringify(hash(playerHTML).slice(0,16))});
 const bootstrap = (await fs.readFile(path.join(source, 'opening/bootstrap.js'), 'utf8')).replace('__OPENING_MODULE__', JSON.stringify('./' + openingJS));
 const bootstrapJS = await versioned('opening/bootstrap.js', bootstrap);
 const homeJS = await bundle('home.js', 'home.js', {'__PLAYER_PAGE_VERSION__': JSON.stringify(hash(playerHTML).slice(0,16))});
@@ -92,7 +92,7 @@ files.sort((a,b) => a.path.localeCompare(b.path));
 const identity = {schema:'pixor-microsite-build-v1', source:{commit:sourceCommit, dirty:!!git('status','--porcelain'), treeSha256:hash(JSON.stringify(sourceFiles)), files:sourceFiles},
   runtime:{node:process.version, npm:execFileSync('npm',['--version'],{encoding:'utf8'}).trim()},
   lockfileSha256:hash(await fs.readFile(path.join(root,'package-lock.json'))), inputs:inputIdentity,
-  settings:{homepageAutoplayer:false,seamlessYearSegments:true,opening:'363 frames, 100ms; reduced motion and deep links bypass'},
+  settings:{homepageAutoplayer:false,seamlessYearSegments:true,opening:'One splash cycle; Backstage browse/speed instructions once; interactive player at 100ms; reduced motion and deep links bypass'},
   collection:{albums:summaries.length, frames:collection.galleries.reduce((n,a)=>n+a.frames.length,0), index:indexPath},
   artifacts:{treeSha256:hash(JSON.stringify(files)), files}};
 await fs.writeFile(path.join(output,'build-identity.json'), JSON.stringify(identity,null,2)+'\n');

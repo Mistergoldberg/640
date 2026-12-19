@@ -8,6 +8,7 @@ import {
 
 interface PlayerOnboardingProps {
   step: 1 | 2;
+  autoAdvance?: boolean;
   desktopInstructions: boolean;
   reducedMotion: boolean;
   imageRef: RefObject<HTMLImageElement | null>;
@@ -54,6 +55,7 @@ interface TargetRect {
 
 export function PlayerOnboardingTour({
   step,
+  autoAdvance = false,
   desktopInstructions,
   reducedMotion,
   imageRef,
@@ -91,7 +93,7 @@ export function PlayerOnboardingTour({
       timer = window.setTimeout(() => {
         sequenceIndex += 1;
         if (sequenceIndex < BROWSE_SEQUENCE.length) presentFrame();
-        else if (mobileInstructions) onNext();
+        else if (mobileInstructions || autoAdvance) onNext();
       }, PLAYER_ONBOARDING_SEQUENCE_FRAME_MS);
     };
     presentFrame();
@@ -99,15 +101,15 @@ export function PlayerOnboardingTour({
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
     };
-  }, [mobileInstructions, onDemonstrate, onNext, reducedMotion, step]);
+  }, [autoAdvance, mobileInstructions, onDemonstrate, onNext, reducedMotion, step]);
 
   useEffect(() => {
-    if (!mobileInstructions || step === 1) return;
+    if ((!mobileInstructions && !autoAdvance) || step === 1) return;
     const timer = window.setTimeout(() => {
       onExit(reducedMotion ? "auto-complete" : "complete");
     }, PLAYER_ONBOARDING_CONTROL_FRAME_MS);
     return () => window.clearTimeout(timer);
-  }, [mobileInstructions, onExit, onNext, reducedMotion, step]);
+  }, [autoAdvance, mobileInstructions, onExit, onNext, reducedMotion, step]);
 
   useLayoutEffect(() => {
     let frame = 0;
@@ -143,6 +145,8 @@ export function PlayerOnboardingTour({
   }, [imageRef, step, targetRef]);
 
   useEffect(() => {
+    // The landing tour advances itself; keep keyboard access to Skip intro.
+    if (autoAdvance) return;
     const focusTarget = () => desktopInstructions ? desktopPromptRef.current : targetRef.current;
     const frame = window.requestAnimationFrame(() => focusTarget()?.focus({ preventScroll: true }));
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -161,7 +165,7 @@ export function PlayerOnboardingTour({
       window.cancelAnimationFrame(frame);
       document.removeEventListener("keydown", handleKeyDown, true);
     };
-  }, [desktopInstructions, onExit, step, targetRef]);
+  }, [autoAdvance, desktopInstructions, onExit, step, targetRef]);
 
   const spotlightStyle = useMemo(() => targetRect ? {
     "--onboarding-target-top": `${targetRect.top}px`,
@@ -207,7 +211,7 @@ export function PlayerOnboardingTour({
         </>
       ) : null}
 
-      {desktopInstructions && step === 1 ? (
+      {desktopInstructions && !autoAdvance && step === 1 ? (
         <button
           ref={desktopPromptRef}
           className="player-onboarding__center-prompt player-onboarding__center-prompt--browse player-onboarding__center-prompt--interactive"
@@ -228,7 +232,7 @@ export function PlayerOnboardingTour({
         </div>
       )}
       <span className="sr-only" role="status" aria-live="polite">
-        {desktopInstructions
+        {desktopInstructions && !autoAdvance
           ? "Tap to play"
           : reducedMotion
           ? `Step ${step} of 2, ${copy.title}`

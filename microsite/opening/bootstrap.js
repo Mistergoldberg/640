@@ -7,9 +7,13 @@ window.pixilationHomeReady=new Promise(resolve=>{
  const prepare=()=>{if(prepared)return;prepared=true;document.documentElement.classList.add('opening-prepared');resolve();};
  const finish=reason=>{
   if(finished)return;finished=true;window.pixilationIntro.enabled=false;clearTimeout(window.pixilationIntro.bootTimer);
+  if(reason==='skip'){const url=new URL(location.href);url.hash='collection';history.replaceState(history.state,'',url);}
   window.pixilationIntro.stopSplash?.();prepare();document.getElementById('homepage')?.removeAttribute('inert');dispatchEvent(new Event('pixilation-intro-stop'));
   const opening=document.getElementById('opening-root');if(opening){opening.dataset.result=reason;opening.classList.add('is-leaving');}
-  setTimeout(()=>{dispatchEvent(new Event('pixilation-intro-dispose'));opening?.remove();document.documentElement.classList.remove('opening-active','opening-prepared');},250);
+  setTimeout(()=>{
+   dispatchEvent(new Event('pixilation-intro-dispose'));opening?.remove();document.documentElement.classList.remove('opening-active','opening-prepared');
+   if(reason==='skip'){document.getElementById('collection')?.scrollIntoView({behavior:'instant'});document.getElementById('collection-title')?.focus({preventScroll:true});}
+  },250);
  };
  window.pixilationIntro={enabled,prepare,finish};
  if(!enabled){resolve();return;}

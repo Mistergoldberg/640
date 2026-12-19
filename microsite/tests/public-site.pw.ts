@@ -122,22 +122,130 @@ test('crawler resources are public while archive routes stay protected', async (
   }
 });
 
-test('opening preserves all 363 frames, order and final-frame duration', async ({page}) => {
+// The original forced 363-frame exit is replaced by one tour and interactive playback.
+const backstage = catalogue.galleries.find((a:{slug:string})=>a.slug==='640x480-2011-09-12');
+async function startIntro(page: import('@playwright/test').Page) {
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  // Other cases cover the real splash cycle; advance its end event for focused checks.
+  await page.locator('.opening-splash video').evaluate((video:HTMLVideoElement)=>{
+    video.pause(); video.dispatchEvent(new Event('ended'));
+  });
+  return page.frameLocator('#opening-player');
+}
+
+test('one splash cycle, exact instruction icons, all Backstage frames, replay without repeating instructions', async ({page}) => {
   test.setTimeout(65_000);
-  const sequence=catalogue.galleries.find((a:{slug:string})=>a.slug==='640x480-2011-09-12');
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.addInitScript(()=>{
-    const observed:{id:string;at:number}[]=[];
-    (window as any).openingAudit={observed,stop:0};
+    const observed:string[]=[];
+    (window as any).introAudit={observed,steps:[] as string[]};
     new MutationObserver(()=>{
-      const image=document.querySelector<HTMLImageElement>('.opening-stage img');
-      if(image?.dataset.frameId && image.dataset.frameId!==observed.at(-1)?.id)observed.push({id:image.dataset.frameId,at:performance.now()});
-    }).observe(document,{subtree:true,childList:true});
-    addEventListener('pixilation-intro-stop',()=>{(window as any).openingAudit.stop=performance.now();});
+      const player=document.querySelector<HTMLElement>('[data-player-intro]');
+      const phase=player?.dataset.playerOnboardingPhase;
+      const step=document.querySelector<HTMLElement>('[data-onboarding-frame]')?.dataset.onboardingFrame;
+      if(step && step!==(window as any).introAudit.steps.at(-1)) (window as any).introAudit.steps.push(step);
+      if(phase!=='completed')return;
+      const id=document.querySelector<HTMLImageElement>('.player-image:not(.player-image--incoming)')?.dataset.playerPhotoId;
+      if(id && id!==observed.at(-1))observed.push(id);
+    }).observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['data-player-onboarding-phase','data-player-status','data-onboarding-frame','class']});
   });
-  await page.goto('/');await expect(page.locator('#opening-root')).toHaveCount(0,{timeout:55_000});
-  const audit=await page.evaluate(()=>(window as any).openingAudit);
-  expect(audit.observed.map((f:{id:string})=>f.id)).toEqual(sequence.frames.map((f:{id:number})=>String(f.id)));
-  expect(audit.stop-audit.observed.at(-1).at).toBeGreaterThanOrEqual(95);
+  await page.goto('/');
+  const splash=page.locator('.opening-splash video');
+  expect(await splash.evaluate((v:HTMLVideoElement)=>v.loop)).toBe(false);
+  await expect(page.locator('#opening-player')).toHaveCount(0);
+  const frame=page.frameLocator('#opening-player');
+  const player=frame.getByRole('dialog',{name:'Photo player',exact:true});
+  await expect(player).toHaveAttribute('data-player-onboarding-phase','instruction-1',{timeout:15_000});
+  await expect(frame.locator('.player-onboarding__gesture-icon')).toHaveCount(2);
+  expect(backstage.frames.map((f:{src:string})=>f.src)).toContain(await frame.locator('.player-image').first().getAttribute('src'));
+  await expect(player).toHaveAttribute('data-player-onboarding-phase','instruction-2');
+  await expect(frame.locator('.player-onboarding__spotlight')).toBeVisible();
+  await expect(player).toHaveAttribute('data-player-onboarding-phase','completed');
+  await expect(player).toHaveAttribute('data-player-status','playing');
+  await expect(player).toHaveAttribute('data-player-status','ended',{timeout:45_000});
+  const audit=await frame.locator('body').evaluate(()=>(window as any).introAudit);
+  expect(audit.steps).toEqual(['next-1','previous-1','next-2','previous-2','speed']);
+  expect(audit.observed).toEqual(backstage.frames.map((f:{id:number})=>String(f.id)));
+  await expect(player).toHaveAttribute('data-player-index',String(backstage.frames.length-1));
+  await expect(frame.getByRole('button',{name:'Replay',exact:true}).last()).toBeEnabled();
+  expect(Number(await player.getAttribute('data-player-cache-entries'))).toBeLessThan(55);
+  await frame.getByRole('button',{name:'Replay',exact:true}).last().click();
+  await expect(player).toHaveAttribute('data-player-status','playing');
+  await expect(frame.locator('.player-onboarding')).toHaveCount(0);
+  await frame.getByRole('button',{name:'Skip intro',exact:true}).click();
+  await expect(page.locator('#opening-root')).toHaveCount(0);
+  await expect(page).toHaveURL(/#collection$/);
+  await expect(page.locator('#collection-title')).toBeFocused();
+  await expect(page.locator('#grid .card')).toHaveCount(catalogue.galleries.length);
+});
+
+test('intro hands off to pause, frame navigation, speed, screen mode and existing Help', async ({page}) => {
+  const frame=await startIntro(page);
+  const player=frame.getByRole('dialog',{name:'Photo player',exact:true});
+  await expect(player).toHaveAttribute('data-player-onboarding-phase','completed',{timeout:12_000});
+  await frame.getByRole('button',{name:'Pause',exact:true}).last().click();
+  await expect(player).toHaveAttribute('data-player-status','explicitly-paused');
+  const index=Number(await player.getAttribute('data-player-index'));
+  await frame.getByRole('button',{name:'Next photo',exact:true}).click();
+  await expect(player).toHaveAttribute('data-player-index',String(index+1));
+  await frame.getByRole('button',{name:'Previous photo',exact:true}).click();
+  await expect(player).toHaveAttribute('data-player-index',String(index));
+  await frame.getByRole('button',{name:/Playback speed:/}).click();
+  await frame.getByRole('radio',{name:'2 seconds per photo',exact:true}).click();
+  await expect(frame.getByRole('button',{name:/Playback speed:/})).toHaveAccessibleName('Playback speed: 2 seconds per photo');
+  await frame.getByRole('button',{name:'Full screen',exact:true}).click();
+  await expect(frame.getByRole('button',{name:'Exit full screen',exact:true})).toBeVisible();
+  await frame.getByRole('button',{name:'Exit full screen',exact:true}).click();
+  await page.setViewportSize({width:844,height:390});
+  // The landscape navigation rail must leave Help and Skip independently usable.
+  await expect.poll(async()=>frame.locator('.player-overlay').evaluate(el=>{
+    const selectors=['.intro-exit','.player-help','[data-player-control="back"]'];
+    const rects=selectors.map(selector=>el.querySelector(selector)!.getBoundingClientRect());
+    return rects.every((r,i)=>r.left>=0 && r.right<=innerWidth && r.top>=0 && r.bottom<=innerHeight &&
+      rects.every((s,j)=>i===j || r.right<=s.left || s.right<=r.left || r.bottom<=s.top || s.bottom<=r.top));
+  })).toBe(true);
+  await frame.getByRole('button',{name:'Player help'}).click();
+  await expect(player).toHaveAttribute('data-player-onboarding-phase','instruction-1');
+  await frame.getByRole('button',{name:'Skip intro',exact:true}).click();
+  await expect(page.locator('#opening-player')).toHaveCount(0);
+  await expect(page).toHaveURL(/#collection$/);
+  await page.locator('#grid .card').first().click();
+  await expect(page.frameLocator('#pixor-frame').locator('.player-onboarding')).toHaveCount(0);
+});
+
+test('Skip remains keyboard accessible during instructions and removes the intro player', async ({page}) => {
+  const frame=await startIntro(page);
+  await expect(frame.locator('.player-onboarding')).toBeVisible({timeout:10_000});
+  const skip=frame.getByRole('button',{name:'Skip intro',exact:true});
+  await skip.focus();await expect(skip).toBeFocused();await skip.press('Space');
+  await expect(page.locator('#opening-player')).toHaveCount(0);
+  await expect(page.locator('#collection-title')).toBeFocused();
+  await expect(page.locator('#grid .card')).toHaveCount(catalogue.galleries.length);
+  expect(await page.locator('#homepage').evaluate(el=>el.inert)).toBe(false);
+});
+
+test('Escape exits instructions and motion preference changes dispose playback', async ({page}) => {
+  let frame=await startIntro(page);
+  await expect(frame.locator('.player-onboarding')).toBeVisible({timeout:10_000});
+  await frame.getByRole('button',{name:'Skip intro',exact:true}).press('Escape');
+  await expect(page.locator('#opening-player')).toHaveCount(0);
+  frame=await startIntro(page);
+  await expect(frame.locator('.player-onboarding')).toBeVisible({timeout:10_000});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('#opening-root')).toHaveCount(0);
+  await expect(page.locator('#grid .card')).toHaveCount(catalogue.galleries.length);
+});
+
+test('failed intro album and stalled player startup release the collection', async ({page}) => {
+  test.setTimeout(40_000);
+  await page.route('**/collection/albums/*.json',r=>r.fulfill({status:503,body:'Unavailable'}));
+  await startIntro(page);
+  await expect(page.locator('#opening-root')).toHaveCount(0);
+  await expect(page.locator('#grid .card')).toHaveCount(catalogue.galleries.length);
+  await page.unroute('**/collection/albums/*.json');
+  await page.route('**/player/player-*.js',()=>{});
+  await startIntro(page);
+  await expect(page.locator('#opening-root')).toHaveCount(0,{timeout:12_000});
   await expect(page.locator('#grid .card')).toHaveCount(catalogue.galleries.length);
 });

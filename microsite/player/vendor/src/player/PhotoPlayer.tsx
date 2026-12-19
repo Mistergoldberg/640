@@ -57,6 +57,8 @@ export interface PhotoPlayerProps {
   openInFullscreen?: boolean;
   scope: PlayerScope;
   onClose: (photoId: string) => void;
+  introMode?: boolean;
+  onReady?: () => void;
   launchMode?: "standard" | "homepage-autoplay";
   yearNavigation?: PlayerYearNavigation;
 }
@@ -183,7 +185,7 @@ function imageGeometryStyle(mode: ImageMode, geometry: ImageGeometry | null) {
   };
 }
 
-export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, scope, onClose, launchMode = "standard", yearNavigation }: PhotoPlayerProps) {
+export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, scope, onClose, introMode = false, onReady, launchMode = "standard", yearNavigation }: PhotoPlayerProps) {
   const resetKey = `${scope.type}:${scope.year}:${initialIndex}:${photos.length}`;
   const continuationRevisionRef = useRef(yearNavigation?.revision ?? 0);
   const continuingYear = continuationRevisionRef.current !== (yearNavigation?.revision ?? 0);
@@ -213,6 +215,9 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
     initialOnboardingStateRef.current = createPlayerOnboardingState(reducedMotion);
   }
   const [onboardingState, setOnboardingState] = useState(initialOnboardingStateRef.current);
+  const readyNotifiedRef = useRef(false);
+  const [introTourComplete, setIntroTourComplete] = useState(false);
+  const automaticTour = introMode && !introTourComplete;
   const onboardingStateRef = useRef(onboardingState);
   const [playerViewport, setPlayerViewport] = useState(() => ({
     width: typeof window === "undefined" ? 640 : window.innerWidth,
@@ -267,7 +272,7 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
   const isScreenModeActive = screenModeActive(controlState, nativeFullscreenActive);
   const onboardingStep = playerOnboardingStep(onboardingState.phase);
   const onboardingActive = onboardingStep !== null;
-  const desktopOnboardingActive = desktopInstructions && onboardingActive;
+  const desktopOnboardingActive = desktopInstructions && onboardingActive && !automaticTour;
 
   const sendOnboarding = useCallback((event: PlayerOnboardingEvent) => {
     const next = playerOnboardingReducer(onboardingStateRef.current, event);
@@ -467,6 +472,7 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
     writePlayerOnboardingPreference(playerOnboardingStorage());
     const next = sendOnboarding({ type: "EXIT", reason });
     if (next === previous || next.phase !== "completed") return;
+    if (introMode) setIntroTourComplete(true);
     if (next.resumeAfterExit) playExplicitly();
     else pauseExplicitly();
     if (focusRestoreFrameRef.current !== null) window.cancelAnimationFrame(focusRestoreFrameRef.current);
@@ -474,7 +480,7 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
       focusRestoreFrameRef.current = null;
       helpControlRef.current?.focus({ preventScroll: true });
     });
-  }, [pauseExplicitly, playExplicitly, sendOnboarding]);
+  }, [introMode, pauseExplicitly, playExplicitly, sendOnboarding]);
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -889,6 +895,14 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
           ? previous
           : { resetKey, photo });
         dispatch({ type: "READY" });
+        if (!readyNotifiedRef.current) {
+          readyNotifiedRef.current = true;
+          if (introMode) {
+            sendOnboarding({type: "OPEN_HELP", resumeAfterExit: true});
+            dispatch({type: "PAUSE"});
+          }
+          onReady?.();
+        }
       });
     };
     if (typeof image.decode === "function") {
@@ -896,7 +910,7 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
     } else {
       markDecoded();
     }
-  }, [resetKey]);
+  }, [introMode, onReady, resetKey, sendOnboarding]);
 
   useLayoutEffect(() => {
     const isContinuation = continuationRevisionRef.current !== (yearNavigation?.revision ?? 0);
@@ -1255,7 +1269,7 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
 
   useEffect(() => {
     const closeOnDesktopEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || !hasFinePointer()) return;
+      if (event.key !== "Escape" || (!introMode && !hasFinePointer())) return;
       event.preventDefault();
       event.stopPropagation();
       close();
@@ -1263,7 +1277,7 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
     // Capture before Help or player menus can consume desktop Escape.
     window.addEventListener("keydown", closeOnDesktopEscape, true);
     return () => window.removeEventListener("keydown", closeOnDesktopEscape, true);
-  }, [close]);
+  }, [close, introMode]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -1273,6 +1287,7 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
 
       revealControls();
 
+      if (event.target instanceof Element && event.target.closest('.intro-exit')) return;
       const activeOnboardingStep = playerOnboardingStep(onboardingStateRef.current.phase);
       if (activeOnboardingStep !== null) {
         const target = event.target instanceof Element ? event.target : null;
@@ -1423,6 +1438,7 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
       data-player-pending-images={[...cacheRef.current.values()].filter((entry) => !entry.ready && !entry.failed).length}
       data-player-decoded-images={[...cacheRef.current.values()].filter((entry) => entry.ready).length}
       data-player-onboarding-phase={onboardingState.phase}
+      data-player-intro={introMode || undefined}
       onMouseMove={revealControls}
       onTouchStart={revealControls}
     >
@@ -1599,8 +1615,8 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
 
         <div className="player-topbar">
           <div className="player-topbar__actions">
-            <button className="icon-button" type="button" onClick={close} disabled={onboardingActive} aria-label="Close" title="Close">
-              <X aria-hidden="true" size={22} strokeWidth={2.2} />
+            <button className={introMode ? "intro-exit" : "icon-button"} type="button" onClick={close} disabled={onboardingActive && !introMode} aria-label={introMode ? "Skip intro" : "Close"} title={introMode ? "Skip intro" : "Close"}>
+              {introMode ? <>Skip intro <X aria-hidden="true" size={18} /></> : <X aria-hidden="true" size={22} strokeWidth={2.2} />}
             </button>
           </div>
           <div className="player-counter sr-only" aria-live="polite">
@@ -1636,6 +1652,7 @@ export function PhotoPlayer({ photos, initialIndex, openInFullscreen = false, sc
       {onboardingStep !== null ? (
         <PlayerOnboardingTour
           step={onboardingStep}
+          autoAdvance={automaticTour}
           desktopInstructions={desktopInstructions}
           reducedMotion={reducedMotion}
           imageRef={currentImageRef}

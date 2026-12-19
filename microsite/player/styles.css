@@ -2017,3 +2017,42 @@ html[data-debug-safe-area] .archive-diagnostic-safe-area {
 .speed-menu button { font-size: 15px; }
 .player-counter, .player-buffer { font-size: 15px; }
 .player-year-status { font-size: 16px; }
+
+/* Keep the intro exit available while instructions and playback are running. */
+.player-overlay[data-player-intro] .player-topbar {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: auto;
+  left: auto;
+  width: auto;
+  z-index: 14;
+  opacity: 1;
+  pointer-events: auto;
+}
+.intro-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 1px solid #ffffff40;
+  border-radius: 2px;
+  background: #0008;
+  color: white;
+  font: 500 15px/1.2 Raleway, sans-serif;
+  cursor: pointer;
+}
+.intro-exit:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.player-overlay[data-player-intro] .player-topbar__actions { width: auto; }
+.player-overlay[data-player-intro] .player-help {
+  top: max(16px, env(safe-area-inset-top));
+  right: auto;
+  left: max(16px, env(safe-area-inset-left));
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 460px) {
+  .player-overlay[data-player-intro] .player-help {
+    top: max(2px, env(safe-area-inset-top));
+    left: max(2px, env(safe-area-inset-left));
+  }
+}
