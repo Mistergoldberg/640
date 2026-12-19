@@ -1,6 +1,6 @@
 # PIXOR-PROMOTE-01
 
-Historical microsite promotion record. Current opening release and rollback: [PIXOR-02](../opening/README.md).
+Historical microsite promotion record. Current production release, QA and rollback: [December 18 closeout](../../docs/microsite-local-qa.md#production-closeout--december-18-2026). The installed configuration is `nginx.conf`; `current-release.json` is its publication manifest. The `public-files.json` and prototype packaging instructions below remain historical.
 
 Production release: `microsite-cb2b01f` at https://pixilation.org/; existing application at https://pixilation.org/full/. The accepted ten-file microsite payload is unchanged from `cb2b01f` (2,654,572 bytes). Production smoke testing identified and corrected Nginx index handling for the two directory URLs `/` and `/full/`.
 

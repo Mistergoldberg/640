@@ -1,0 +1,204 @@
+{
+  "project": "PIXOR",
+  "repository": "Mistergoldberg/640",
+  "hostname": "pixilation.org",
+  "source_commit": "e60b3382dccfa64a3324d5530f7599cc3677c89f",
+  "release": "microsite-e60b338",
+  "previous_release": "microsite-baa5df7",
+  "files": {
+    "collection/albums/640x480-2003-03-yellow-mountain-e1840602c3a0aacb.json": {
+      "bytes": 67928,
+      "sha256": "e1840602c3a0aacb41fb3dedb6bc89ad2f19e4e0a978fa6e5aaf6e166c1ecfe2"
+    },
+    "collection/albums/640x480-2009-06-tuscany-d7e23cf1d48bf47a.json": {
+      "bytes": 48067,
+      "sha256": "d7e23cf1d48bf47afefa5249f627f253c7cd0f52a997a5f6b7cd466eab8666fd"
+    },
+    "collection/albums/640x480-2009-barcelona-fbb4fc7634579f8c.json": {
+      "bytes": 54534,
+      "sha256": "fbb4fc7634579f8c266fc99d960d6d7ce3d7682f14c6b16fdf579e49bec624e6"
+    },
+    "collection/albums/640x480-2009-paris-810690147021bdba.json": {
+      "bytes": 46204,
+      "sha256": "810690147021bdbab30096477e85172bc27ff5d3afaa9ba5c32f3b7501801b41"
+    },
+    "collection/albums/640x480-2009-rome-711da6e92304fe34.json": {
+      "bytes": 44349,
+      "sha256": "711da6e92304fe34532ad5d895ba3c2336f365211f512f3acb63269e57ed6c81"
+    },
+    "collection/albums/640x480-2011-01-15-e3d13d897d9e9156.json": {
+      "bytes": 27151,
+      "sha256": "e3d13d897d9e91568753532ea6963e68f471ef5a3bdd2fb905a003f4c0ec2644"
+    },
+    "collection/albums/640x480-2011-01-30-13f7b748df703faf.json": {
+      "bytes": 40433,
+      "sha256": "13f7b748df703fafa5c80d3c80e4927a72e642e1f62376666fda40fd9e627113"
+    },
+    "collection/albums/640x480-2011-02-15-d0086d26c0778e61.json": {
+      "bytes": 20664,
+      "sha256": "d0086d26c0778e612cd7274fcbc3b1c023a11bac3a6d2fa5f3bd4c55b5a67aa5"
+    },
+    "collection/albums/640x480-2011-03-15-4937ded67b9caf82.json": {
+      "bytes": 39155,
+      "sha256": "4937ded67b9caf8236be14f06119f22ee8af7631094c1362415006dd28f013b1"
+    },
+    "collection/albums/640x480-2011-05-15-0dfc8d7da7fe6fa3.json": {
+      "bytes": 37523,
+      "sha256": "0dfc8d7da7fe6fa3a8bcfcd446084c914c048c9cb072a29b8ca425a49d23b23e"
+    },
+    "collection/albums/640x480-2011-06-15-204eb62fd16e7277.json": {
+      "bytes": 58584,
+      "sha256": "204eb62fd16e727732b7ce5a9d25e9f45357aa38215d4deac8d1e2ff6dc306d1"
+    },
+    "collection/albums/640x480-2011-06-30-26f0871d053df2f4.json": {
+      "bytes": 66353,
+      "sha256": "26f0871d053df2f4624278bb9a95da1c1929164da765811f23af1eeb9c8b4b6b"
+    },
+    "collection/albums/640x480-2011-07-15-61b6df0e8557fb83.json": {
+      "bytes": 64253,
+      "sha256": "61b6df0e8557fb83a51d2b95273ece3ab14c5a07fee3254a2935d594bf458722"
+    },
+    "collection/albums/640x480-2011-07-30-66f9ff96d42fb314.json": {
+      "bytes": 72004,
+      "sha256": "66f9ff96d42fb31453f6d7d50f637352fd217531268318036d797b7026c86a96"
+    },
+    "collection/albums/640x480-2011-08-21-645818c37a106798.json": {
+      "bytes": 43825,
+      "sha256": "645818c37a106798f1f641fa7416a8f208b0170bb1432af6824a1dca4c306a73"
+    },
+    "collection/albums/640x480-2011-09-02-9d20c8dd6ce8fd36.json": {
+      "bytes": 24078,
+      "sha256": "9d20c8dd6ce8fd3620d9eec43b30ec7f1dfd223bc03635b0ba3bdc963ca5a220"
+    },
+    "collection/albums/640x480-2011-09-05-0ef3ca2c7dcfd172.json": {
+      "bytes": 79280,
+      "sha256": "0ef3ca2c7dcfd172483b1444d26d37d6135bbb7929947032834fd3db1b9e0488"
+    },
+    "collection/albums/640x480-2011-09-12-8b045f6269b061b4.json": {
+      "bytes": 59436,
+      "sha256": "8b045f6269b061b407188dcd7edf0a962753d8c4b7bf178b4e4420eed32c378f"
+    },
+    "collection/albums/640x480-2011-12-15-phuket-dolls-40c1e0c3aaa1b7d5.json": {
+      "bytes": 133280,
+      "sha256": "40c1e0c3aaa1b7d5c4786f25a24f569757bd4ad8b850c40b9da7ec69b91eae8d"
+    },
+    "collection/albums/640x480-2012-02-05-6d97bd36b649c660.json": {
+      "bytes": 29373,
+      "sha256": "6d97bd36b649c6603b1e01fb713e581d670b4b77aff311ccef8c1e31c25bbaf0"
+    },
+    "collection/albums/640x480-2012-04-15-peking-147ed2b2e40a0e45.json": {
+      "bytes": 74955,
+      "sha256": "147ed2b2e40a0e45751ea0910860e7fc064a5152956434413e9ed383b914d6ea"
+    },
+    "collection/albums/640x480-2012-06-greece-cdd8c4c0141d6c18.json": {
+      "bytes": 70761,
+      "sha256": "cdd8c4c0141d6c18250765551f617ad668a59aa7ca6d37f0eda7c84036940daa"
+    },
+    "collection/albums/640x480-2012-10-20-palm-springs-4b7bec73bd12bdbf.json": {
+      "bytes": 68383,
+      "sha256": "4b7bec73bd12bdbf006693786a7066819646ea74d525ef87a9a473d488fd5fd2"
+    },
+    "collection/albums/israel-2023-228901e91f1cddd6.json": {
+      "bytes": 119656,
+      "sha256": "228901e91f1cddd61696d59f2d2452779b4aab46577fbb2450991eba519498c4"
+    },
+    "collection/collection.json": {
+      "bytes": 1390269,
+      "sha256": "1b3ae54aa012f18d250d43edaab70559d445da0ecda3a08d678171ea18234235"
+    },
+    "collection/index-b847b3c91bb9570c.json": {
+      "bytes": 8065,
+      "sha256": "b847b3c91bb9570cc7f4d32ba8a52adc7b1916364bc6e2901f30f476ac1cc978"
+    },
+    "collection/pixilation-splash.mp4": {
+      "bytes": 856374,
+      "sha256": "8714491095ade16159c00e4aaa92129f9526199368ec3023e1ee9f315bea7ac6"
+    },
+    "collection/pretec.JPG": {
+      "bytes": 73534,
+      "sha256": "26e438b843e988e46111c52a670837f43539d28c51dc0715828530b8b4483c10"
+    },
+    "collection/splash-poster.jpg": {
+      "bytes": 104582,
+      "sha256": "2a294e2f28ec385bd437115f3b33c801df40d6b2347f9ee0e241a0c635357488"
+    },
+    "favicon.svg": {
+      "bytes": 222,
+      "sha256": "87b49143c39f5cee3d5a734fa975dc3a5bf01c1ddb8a99f7f60bbd1e8ae27bb3"
+    },
+    "home-59b9dc5ce2b45549.js": {
+      "bytes": 10859,
+      "sha256": "59b9dc5ce2b45549b811ae6044665198944a3ac0cf223f2e600c01d5213319dc"
+    },
+    "index.html": {
+      "bytes": 7967,
+      "sha256": "9c1f87019e31637d2c3838f3e2b0c3f9154318b86be9af6697d59017a0212797"
+    },
+    "opening/bootstrap-6800bfb15491fb64.js": {
+      "bytes": 3573,
+      "sha256": "6800bfb15491fb6488745db8c1d644bbb5ddaea13e419b21ae6d06da9cd4ae79"
+    },
+    "opening/index-7b29ffb2a689f069.js": {
+      "bytes": 1266,
+      "sha256": "7b29ffb2a689f069489ae7ccea1e84d104efcd20cf53a284213a8ca71668342a"
+    },
+    "opening/sequence-8b045f6269b061b4.json": {
+      "bytes": 59436,
+      "sha256": "8b045f6269b061b407188dcd7edf0a962753d8c4b7bf178b4e4420eed32c378f"
+    },
+    "player/fonts/OFL.txt": {
+      "bytes": 4403,
+      "sha256": "c62d0f4b78825cbf2d99ac7ea3dd163f645210efa032243731184c9f86a6eab6"
+    },
+    "player/fonts/raleway-0.woff2": {
+      "bytes": 43120,
+      "sha256": "10f1a0ef3f3497901c1c3e9987d0cb97d092a6ce1ff45669a1aed503cf67e6ef"
+    },
+    "player/index.html": {
+      "bytes": 502,
+      "sha256": "c2bc6b627d5e036080f940cc2299e77f09c9fe8a4c5134ec71f2c532106f571f"
+    },
+    "player/player-fab4d553d12952e2.js": {
+      "bytes": 207868,
+      "sha256": "fab4d553d12952e26803b19b37fb0926e313b2393cd3ef228a6d615b42dbd806"
+    },
+    "player/styles-7dcbddf43c882e61.css": {
+      "bytes": 46931,
+      "sha256": "7dcbddf43c882e618f34ced2be3c14f1b1d48ca1acb2a85f8a49a9be3a79790b"
+    },
+    "robots.txt": {
+      "bytes": 157,
+      "sha256": "e92e282e239717be999a1dee87193997a2f78376c36d271527e3518266cf01d6"
+    },
+    "sitemap.xml": {
+      "bytes": 154,
+      "sha256": "46b13fad12c88f99d82f2793d132c6d9eb45853b06f359bcdfb8c2c88b1b356a"
+    },
+    "styles-7a6a2f1e389cf93a.css": {
+      "bytes": 22743,
+      "sha256": "7a6a2f1e389cf93a93da0a134670ce57423df9514b292f3a5bd75fd1faf68e0b"
+    }
+  },
+  "artifact_sha256": "2860a13a2618b2f92afb1f8562a7d90b56644a0621463efa2b60711f6426fa44",
+  "nginx_candidate_sha256": "a062da18a6a4e95150dc0b156acc150495b8817b784be9db8dd997fdaf7cbeb0",
+  "build_artifact_tree_sha256": "e629e4cb87817a5153b11973686568e389fac7ad2bb4fa5dc3522c37d0433b0c",
+  "retainedLegacyPaths": [
+    "player/styles.css",
+    "player/player.js",
+    "player/player.js.LEGAL.txt",
+    "opening/bootstrap.js",
+    "opening/index.js",
+    "opening/sequence.json"
+  ],
+  "deployed_at_utc": "2026-12-19T04:16:39.071759+00:00",
+  "buildSettings": {
+    "homepageAutoplayer": false,
+    "seamlessYearSegments": true,
+    "opening": "One splash cycle; Backstage browse/speed instructions once; interactive player at 100ms; reduced motion and deep links bypass"
+  },
+  "lockfileSha256": "f9b8044d7553583ae66d35a0be586976dd11ce6e8d86b63a5af5c5c1c56230df",
+  "runtime": {
+    "node": "v24.12.0",
+    "npm": "11.6.2"
+  }
+}

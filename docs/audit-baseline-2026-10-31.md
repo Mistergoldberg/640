@@ -138,7 +138,7 @@ Required change: give API loading an explicit bounded lifecycle, reset retryable
 
 ## Feature register and removal policy
 
-December 18 public microsite development: [landing intro contract](microsite-local-qa.md#landing-intro-development-cycle--december-18-2026) replaces the forced Backstage autoplay/automatic exit with the existing browse/speed instructions once and fully interactive playback. Skip intro returns to the landing animation. This is a local candidate; the protected archive and its flags are unchanged.
+December 18 public microsite development: [landing intro contract](microsite-local-qa.md#landing-intro-development-cycle--december-18-2026) replaces the forced Backstage autoplay/automatic exit with the existing browse/speed instructions once and fully interactive playback. Skip intro returns to the landing animation. This is deployed as `microsite-e60b338`; see the [production closeout](microsite-local-qa.md#production-closeout--december-18-2026). The protected archive and its flags are unchanged.
 
 The owner approved production promotion of [reversed 2026 ordering, seamless archive scrolling and continuous player playback](player-continuation-production-2026-11-22.md) on 2026-11-22. The exact sealed build uses homepage autoplay off and seamless segments on.
 

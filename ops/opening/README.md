@@ -1,6 +1,6 @@
 # PIXOR-02 — opening sequence
 
-For the current local repair candidate and replacement build/test commands, use
+For the current production release, rollback and replacement build/test commands, use
 [public microsite local QA](../../docs/microsite-local-qa.md). The production
 records and fixed-filename commands below describe their stated historical releases.
 

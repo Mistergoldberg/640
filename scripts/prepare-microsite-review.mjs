@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root,'dist/microsite');
-const evidence = path.join(root,'ops/promotion/.local/repair-2026-12-15');
+const evidence = path.join(root,'ops/promotion/.local/release-review');
 const identity = JSON.parse(await fs.readFile(path.join(output,'build-identity.json')));
 if(identity.schema !== 'pixor-microsite-build-v1') throw Error('Unexpected candidate');
 const files = identity.artifacts.files;
@@ -14,8 +14,9 @@ for(const file of files) {
   const bytes=await fs.readFile(path.join(output,file.path));
   if(bytes.length!==file.bytes || createHash('sha256').update(bytes).digest('hex')!==file.sha256) throw Error('Candidate artifact changed');
 }
-const baseline='microsite-baa5df7';
-const oldFiles=JSON.parse(await fs.readFile(path.join(root,'ops/promotion/public-files.json')));
+const deployed=JSON.parse(await fs.readFile(path.join(root,'ops/promotion/current-release.json')));
+const baseline=deployed.release;
+const oldFiles=[...new Set([...Object.keys(deployed.files),...deployed.retainedLegacyPaths])];
 const names=new Set(files.map(f=>f.path));
 const policy="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://thesubversiveartist.com; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; media-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
 function location(url, file, legacy=false) {
@@ -33,9 +34,9 @@ for(const name of retained) config+=location('/'+name,name,true);
 await fs.mkdir(evidence,{recursive:true});
 await fs.writeFile(path.join(evidence,'public-locations.proposed.conf'),config);
 await fs.writeFile(path.join(evidence,'release-review.json'),JSON.stringify({status:'LOCAL_REVIEW_ONLY', source:identity.source, artifactTree:identity.artifacts.treeSha256,
-  expectedProduction:{release:baseline,indexSha256:'39996b0705ee5a3706fe2f3c530a008f8f264177dc2280d99af50b168c733298'},
+  expectedProduction:{release:baseline,indexSha256:deployed.files['index.html'].sha256},
   publicFiles:files, retainedLegacyPaths:retained,
-  approvalsRequired:['Owner visual acceptance','Production promotion and exact routing/security delta','GitHub main ruleset activation'],
-  rollback:'Restore the saved pre-release Nginx configuration and atomically restore microsite-current to microsite-baa5df7; validate/reload Nginx and verify public fingerprint and protected 401/no-store responses. Keep both releases.',
+  approvalsRequired:['Owner visual acceptance','Production promotion and exact routing/security delta'],
+  rollback:`Restore the saved pre-release Nginx configuration and atomically restore microsite-current to ${baseline}; validate/reload Nginx and verify public fingerprint and protected 401/no-store responses. Keep both releases.`,
   limitations:['Proposed configuration has not been installed or nginx-tested in production','Refresh the shared deployment identity record only after exact candidate approval','GitHub enforcement proposal is not active']},null,2)+'\n');
 console.log('Prepared local release-review.json and public-locations.proposed.conf; no deployment performed.');
